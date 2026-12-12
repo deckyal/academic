@@ -1,0 +1,109 @@
+[
+  {
+    "name": "Home",
+    "url": "/",
+    "children": []
+  },
+  {
+    "name": "Research",
+    "url": "/research-overview/",
+    "children": [
+      {
+        "name": "Overview",
+        "url": "/research-overview/"
+      },
+      {
+        "name": "Projects",
+        "url": "/research/projects/"
+      },
+      {
+        "name": "Demonstrators",
+        "url": "/research/demonstrators/"
+      },
+      {
+        "name": "Supervisions",
+        "url": "/supervisions/"
+      }
+    ]
+  },
+  {
+    "name": "Teaching",
+    "url": "/teaching-overview/",
+    "children": [
+      {
+        "name": "Teaching Overview",
+        "url": "/teaching-overview/"
+      },
+      {
+        "name": "Current Courses",
+        "url": "/ongoing-teaching/"
+      },
+      {
+        "name": "Past Courses",
+        "url": "/past-teaching/"
+      },
+      {
+        "name": "Educational Resources",
+        "url": "/educational-resources/"
+      }
+    ]
+  },
+  {
+    "name": "Dissemination",
+    "url": "/dissemination/",
+    "children": [
+      {
+        "name": "Dissemination Overview",
+        "url": "/dissemination/"
+      },
+      {
+        "name": "Scientific Publications",
+        "url": "/publications/"
+      },
+      {
+        "name": "Talks & Visits",
+        "url": "/talks-and-visits/"
+      },
+      {
+        "name": "Software & Datasets",
+        "url": "/software-and-datasets/"
+      },
+      {
+        "name": "Scientific Activities",
+        "url": "/academic-services/"
+      },
+      {
+        "name": "News and Blogs",
+        "url": "/news-and-blogs/"
+      }
+    ]
+  },
+  {
+    "name": "Join Us",
+    "url": "/openings/",
+    "children": [
+      {
+        "name": "Current Openings",
+        "url": "/openings/"
+      },
+      {
+        "name": "Prospective Topics",
+        "url": "/thesis-topics/"
+      }
+    ]
+  },
+  {
+    "name": "About",
+    "url": "/about/",
+    "children": [
+      {
+        "name": "Curriculum Vitae",
+        "url": "/curriculum-vitae/"
+      },
+      {
+        "name": "Contacts",
+        "url": "/contacts/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{{ define "main" }}
+    <link rel="stylesheet" href="{{ "css/cv.css" | relURL }}">
+    <article class="cv-page">
+        <h1>{{ .Title }}</h1>
+        <section class="about-panel"><h2>{{ .Site.Title }}</h2><p>Associate Professor (Maître de conférences)<br>Télécom SudParis · Institut Mines-Télécom · Institut Polytechnique de Paris</p>{{ with .Params.cv_pdf }}<a href="{{ . | relURL }}">Download CV (PDF)</a>{{ end }}</section>
+        {{ $sections := split .Content "<h2>" }}
+        <div class="cv-panels">{{ range $i, $section := $sections }}{{ if eq $i 0 }}{{ $section | safeHTML }}{{ else }}<section class="about-panel">{{ printf "<h2>%s" $section | safeHTML }}</section>{{ end }}{{ end }}</div>
+        <section class="about-panel"><h2>Academic Portfolio</h2><p><a href="{{ "publications/" | relURL }}">Publications</a> · <a href="{{ "research/projects/" | relURL }}">Research Projects</a> · <a href="{{ "teaching-overview/" | relURL }}">Teaching</a> · <a href="{{ "supervisions/" | relURL }}">Supervisions</a> · <a href="{{ "academic-services/" | relURL }}">Scientific Activities</a></p></section>
+    </article>
+{{ end }}

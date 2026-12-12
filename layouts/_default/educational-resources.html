@@ -1,0 +1,45 @@
+{{ define "main" }}
+<article class="teaching-page">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ $sections := slice (dict "key" "lecture_materials" "title" "Lecture materials (CM)") (dict "key" "practical_exercises" "title" "Practical exercises (TP)") (dict "key" "demonstrations" "title" "Demonstrations") (dict "key" "additional_resources" "title" "Additional resources") }}
+    {{ $found := false }}
+    {{ range where (where .Site.RegularPages "Type" "course") "Draft" false }}
+        {{ $course := . }}
+        {{ $hasResources := false }}
+        {{ range $sections }}
+            {{ range index $course.Params .key }}
+                {{ if or .file .url }}{{ $hasResources = true }}{{ end }}
+            {{ end }}
+        {{ end }}
+        {{ if $hasResources }}
+            {{ $found = true }}
+            <section class="teaching-panel">
+                <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                {{ range $sections }}
+                    {{ $section := . }}
+                    {{ $items := slice }}
+                    {{ range index $course.Params .key }}
+                        {{ if or .file .url }}{{ $items = $items | append . }}{{ end }}
+                    {{ end }}
+                    {{ with $items }}
+                        <h3>{{ $section.title }}</h3>
+                        <ul>
+                            {{ range . }}
+                                <li><strong>{{ .title }}</strong>{{ with .academic_year }} · {{ . }}{{ end }}
+                                    {{ with .description }}<div>{{ . }}</div>{{ end }}
+                                    {{ with .file }}<a href="{{ . | relURL }}">Download file</a>{{ end }}
+                                    {{ if and .file .url }} · {{ end }}
+                                    {{ with .url }}<a href="{{ . | relURL }}">Open resource</a>{{ end }}
+                                </li>
+                            {{ end }}
+                        </ul>
+                    {{ end }}
+                {{ end }}
+                <p><a href="{{ .RelPermalink }}">View course details →</a></p>
+            </section>
+        {{ end }}
+    {{ end }}
+    {{ if not $found }}<p>No public educational resources have been listed yet.</p>{{ end }}
+</article>
+{{ end }}

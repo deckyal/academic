@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="teaching-page">
+    <h1>{{ .Title }}</h1>
+    <section class="teaching-panel">{{ .Content }}</section>
+    {{ with .Site.GetPage "/teaching" }}
+        <h2>Current Courses</h2>
+        {{ $courses := where (where .RegularPages.ByTitle "Params.status" "Ongoing") "Draft" false }}
+        {{ partial "teaching-cards.html" (first 4 $courses) }}
+        <p><a href="{{ "ongoing-teaching/" | relURL }}">View all current courses →</a></p>
+        <section class="teaching-panel"><h2>Past Teaching</h2><p>{{ len (where (where .RegularPages "Params.status" "Past") "Draft" false) }} previous course records.</p><a href="{{ "past-teaching/" | relURL }}">View past courses →</a></section>
+    {{ end }}
+    <section class="teaching-panel"><h2>Educational Resources</h2><p>Public lecture materials, practical exercises and demonstrations.</p><a href="{{ "educational-resources/" | relURL }}">Browse educational resources →</a></section>
+</article>
+{{ end }}

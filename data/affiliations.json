@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Télécom SudParis",
+    "url": "https://www.telecom-sudparis.eu/",
+    "logo": "images/affiliations/tsp.svg"
+  },
+  {
+    "name": "Institut Mines-Télécom",
+    "url": "https://www.imt.fr/",
+    "logo": "images/affiliations/imt.svg"
+  },
+  {
+    "name": "Institut Polytechnique de Paris",
+    "url": "https://www.ip-paris.fr/",
+    "logo": "images/affiliations/ip-paris.svg"
+  },
+  {
+    "name": "SAMOVAR Laboratory",
+    "url": "https://samovar.telecom-sudparis.eu/",
+    "logo": "images/affiliations/samovar.svg"
+  }
+]

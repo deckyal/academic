@@ -1,0 +1,74 @@
+- name: teaching_courses
+  label: Teaching Courses
+  folder: content/teaching
+  create: true
+  delete: true
+  format: toml-frontmatter
+  extension: md
+  slug: '{{slug}}'
+  fields:
+  - label: Title
+    name: title
+    widget: string
+  - label: Type
+    name: type
+    widget: hidden
+    default: course
+  - label: Status
+    name: status
+    widget: select
+    options:
+    - Ongoing
+    - Past
+    default: Ongoing
+  - label: Draft
+    name: draft
+    widget: boolean
+    default: false
+    required: false
+  - label: Institution
+    name: institution
+    widget: string
+    required: false
+  - label: Programme
+    name: programme
+    widget: string
+    required: false
+  - label: Academic year
+    name: academic_year
+    widget: string
+    required: false
+  - label: Teaching hours
+    name: hours
+    widget: string
+    required: false
+  - label: Language
+    name: language
+    widget: string
+    required: false
+  - label: Featured image
+    name: image
+    widget: image
+    required: false
+  - label: Short description
+    name: description
+    widget: text
+    required: false
+  - label: Course description, objectives and syllabus
+    name: body
+    widget: markdown
+    required: false
+  - label: Resources
+    name: resources
+    widget: list
+    required: false
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL or uploaded file
+      name: url
+      widget: file
+      media_library:
+        config:
+          multiple: false

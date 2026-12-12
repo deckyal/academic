@@ -1,0 +1,7 @@
+/* Responsive demonstrator cards using the shared light/dark palette. */
+.demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.demo-card { border: 1px solid var(--line, #d8e4ed); border-radius: 6px; padding: 1rem; background: var(--surface, #f4f8fb); overflow-wrap: anywhere; }
+.demo-card h2 { font-size: 1.15rem; margin: .6rem 0; }
+.demo-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.demo-detail img, .demo-detail video { display: block; max-width: 100%; height: auto; margin: 1rem 0; }
+@media (max-width: 700px) { .demo-grid { grid-template-columns: 1fr; } }

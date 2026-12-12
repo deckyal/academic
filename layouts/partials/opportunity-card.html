@@ -1,0 +1,9 @@
+<article class="opp-card" data-level="{{ .Params.level }}">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="muted">{{ .Params.level }}{{ with .Params.deadline }} · Deadline: {{ . }}{{ end }}</p>
+    {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Params.duration }}<p>{{ . }}</p>{{ end }}
+    {{ with .Params.start_date }}<p>{{ . }}</p>{{ end }}
+    {{ with .Params.pdf }}<p><a href="{{ . | relURL }}">Download announcement (PDF)</a></p>{{ end }}
+    <a href="{{ .RelPermalink }}">View details →</a>
+</article>

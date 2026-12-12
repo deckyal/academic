@@ -1,0 +1,46 @@
+{{/* Use the public navigation hierarchy, not internal content folders. */}}
+{{ if not .IsHome }}
+    {{ $page := . }}
+    {{ $path := .RelPermalink }}
+    {{ $group := "" }}
+    {{ $groupURL := "" }}
+    {{ $parent := "" }}
+    {{ $parentURL := "" }}
+    {{ range .Site.Data.navigation }}
+        {{ $menu := . }}
+        {{ range .children }}
+            {{ $url := .url | relURL }}
+            {{ if and (eq $group "") (or (eq $path $url) (hasPrefix $path $url)) }}
+                {{ $group = $menu.name }}
+                {{ $groupURL = $menu.url | relURL }}
+                {{ if ne $path $url }}
+                    {{ $parent = .name }}
+                    {{ $parentURL = $url }}
+                {{ end }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+    {{ if eq .Type "course" }}
+        {{ $group = "Teaching" }}
+        {{ $groupURL = "teaching-overview/" | relURL }}
+        {{ $parent = "Current Courses" }}
+        {{ $parentURL = "ongoing-teaching/" | relURL }}
+        {{ if eq .Params.status "Past" }}
+            {{ $parent = "Past Courses" }}
+            {{ $parentURL = "past-teaching/" | relURL }}
+        {{ end }}
+    {{ else if eq .Section "posts" }}
+        {{ $group = "Dissemination" }}
+        {{ $groupURL = "dissemination/" | relURL }}
+        {{ $parent = "News and Blogs" }}
+        {{ $parentURL = "news-and-blogs/" | relURL }}
+    {{ end }}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="{{ "/" | relURL }}">Home</a></li>
+            {{ if and $group (ne $path $groupURL) }}<li>{{ if eq $group "About" }}{{ $group }}{{ else }}<a href="{{ $groupURL }}">{{ $group }}</a>{{ end }}</li>{{ end }}
+            {{ if and $parent (ne $parentURL $groupURL) (ne $parentURL $path) }}<li><a href="{{ $parentURL }}">{{ $parent }}</a></li>{{ end }}
+            <li aria-current="page">{{ $page.Title }}</li>
+        </ol>
+    </nav>
+{{ end }}

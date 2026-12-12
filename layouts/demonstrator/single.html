@@ -1,0 +1,30 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/demonstrators.css" | relURL }}">
+{{ $demo := . }}
+<article class="demo-detail">
+    <p><a href="{{ "research/demonstrators/" | relURL }}">Research Demonstrators</a></p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.status }}<p class="muted">{{ . }}</p>{{ end }}
+    {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Params.image }}<img src="{{ . | relURL }}" alt="{{ $demo.Params.image_alt | default $demo.Title }}">{{ end }}
+    {{ .Content }}
+    {{ with .Params.video }}<video controls preload="metadata" src="{{ . | relURL }}"></video>{{ end }}
+    {{ range $link := slice (dict "key" "video_url" "label" "Watch video") (dict "key" "application_url" "label" "Open interactive application") (dict "key" "code_url" "label" "View source code") }}
+        {{ with index $demo.Params $link.key }}<p><a href="{{ . | relURL }}">{{ $link.label }}</a></p>{{ end }}
+    {{ end }}
+    {{ with .Params.contributors }}<h2>Contributors</h2><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    {{ range $group := slice (dict "key" "project_slugs" "prefix" "research/projects/" "title" "Associated projects") (dict "key" "course_slugs" "prefix" "teaching/" "title" "Associated courses") }}
+        {{ $matches := slice }}
+        {{ range index $demo.Params $group.key }}
+            {{ with $demo.Site.GetPage (printf "/%s%s" $group.prefix .) }}{{ $matches = $matches | append . }}{{ end }}
+        {{ end }}
+        {{ with $matches }}<h2>{{ $group.title }}</h2><ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}
+    {{ end }}
+    {{ $pubs := slice }}
+    {{ range .Params.publication_keys }}
+        {{ $key := . }}
+        {{ with $demo.Site.Data.publications }}{{ range where . "key" $key }}{{ $pubs = $pubs | append . }}{{ end }}{{ end }}
+    {{ end }}
+    {{ with $pubs }}<h2>Associated publications</h2><ul>{{ range . }}<li>{{ .title }} ({{ .year }}){{ range .links }} · <a href="{{ .url }}">{{ .label }}</a>{{ end }}</li>{{ end }}</ul>{{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,71 @@
+{{ define "main" }}
+    <link rel="stylesheet" href="{{ "css/projects.css" | relURL }}">
+    {{ $project := . }}
+    <article class="project-detail">
+        <p class="project-meta"><a href="{{ "research-overview/" | relURL }}">Research</a> / <a href="{{ "research/projects/" | relURL }}">Projects</a></p>
+        <h1>{{ .Title }}</h1>
+        {{ if or .Params.status .Params.period .Params.funding .Params.role }}
+            <dl class="project-facts">
+                {{ range slice "status" "period" "funding" "role" }}
+                    {{ $key := . }}
+                    {{ with index $project.Params $key }}
+                        <div><dt>{{ $key | humanize }}</dt><dd>{{ . }}</dd></div>
+                    {{ end }}
+                {{ end }}
+            </dl>
+        {{ end }}
+        {{ with .Params.image }}
+            <img class="project-hero" src="{{ . | relURL }}" alt="{{ $project.Params.image_alt | default $project.Title }}">
+        {{ end }}
+        {{ with .Content }}
+            <section><h2>Project overview</h2>{{ . }}</section>
+        {{ end }}
+        {{ range slice "objectives" "methodology" }}
+            {{ $key := . }}
+            {{ with index $project.Params $key }}
+                <section><h2>Research {{ $key }}</h2>{{ . | markdownify }}</section>
+            {{ end }}
+        {{ end }}
+        {{ if or .Params.team .Params.partners }}
+            <section><h2>Team and partners</h2>
+                {{ with .Params.team }}<p><strong>Team:</strong> {{ . }}</p>{{ end }}
+                {{ with .Params.partners }}<p><strong>Partners:</strong> {{ . }}</p>{{ end }}
+            </section>
+        {{ end }}
+        {{ $publications := slice }}
+        {{ range .Params.publication_keys }}
+            {{ $key := . }}
+            {{ with $project.Site.Data.publications }}
+                {{ range where . "key" $key }}
+                    {{ $publications = $publications | append . }}
+                {{ end }}
+            {{ end }}
+        {{ end }}
+        {{ with $publications }}
+            <section><h2>Associated publications</h2><ul>
+                {{ range . }}
+                    <li><strong>{{ .title }}</strong> ({{ .year }})
+                        {{ range .links }} · <a href="{{ .url }}">{{ .label }}</a>{{ end }}
+                    </li>
+                {{ end }}
+            </ul></section>
+        {{ end }}
+        {{ with .Params.results }}<section><h2>Results and contributions</h2>{{ . | markdownify }}</section>{{ end }}
+        {{ with .Params.resources }}
+            <section><h2>Resources</h2><ul>
+                {{ range . }}<li><a href="{{ .url | relURL }}">{{ .label }}</a></li>{{ end }}
+            </ul></section>
+        {{ end }}
+        {{ with .Params.gallery }}
+            <section><h2>Gallery</h2><div class="project-gallery">
+                {{ range . }}
+                    <figure><img src="{{ .image | relURL }}" alt="{{ .caption | default $project.Title }}" loading="lazy">
+                        {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+                    </figure>
+                {{ end }}
+            </div></section>
+        {{ end }}
+        <p><a href="{{ "research/projects/" | relURL }}">← All research projects</a></p>
+        {{ partial "related-academic.html" (dict "page" . "kind" "project") }}
+    </article>
+{{ end }}

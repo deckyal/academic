@@ -1,0 +1,15 @@
+#academic-search { max-width: 850px; }
+#academic-search label { display: block; margin: .8rem 0 .3rem; }
+#academic-search input, #academic-search select {
+    font: inherit; color: var(--ink); background: var(--background, white);
+    border: 1px solid var(--line); border-radius: 6px; padding: .6rem;
+    box-sizing: border-box; max-width: 100%;
+}
+#search-query { width: 100%; }
+#academic-search :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#search-count, #search-results small { color: var(--muted-text, #526475); }
+#search-results { list-style: none; padding: 0; }
+#search-results li { border-bottom: 1px solid var(--line); padding: .9rem 0; }
+#search-results a { font-weight: 600; }
+#search-results small { display: block; margin-top: .25rem; }
+#search-results p { margin: .35rem 0; overflow-wrap: anywhere; }

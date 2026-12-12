@@ -1,0 +1,42 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/search.css" | relURL }}">
+<h1>{{ .Title }}</h1>
+<p>Search research, publications, teaching and other academic content.</p>
+<div id="academic-search">
+    <label for="search-query">Search the website</label>
+    <input id="search-query" type="search" placeholder="Keywords, titles, authors…" autocomplete="off">
+    <label for="search-category">Category</label>
+    <select id="search-category"><option value="">All categories</option></select>
+    <p id="search-count" role="status" aria-live="polite"></p>
+    <ol id="search-results"></ol>
+    <noscript>Search requires JavaScript. Please use the main navigation instead.</noscript>
+</div>
+<!-- Hugo builds the index from published content and the central bibliography. -->
+<template id="search-index">
+{{ range .Site.RegularPages }}
+    {{ if and (not .Draft) (ne .Type "search") (ne .RelPermalink ("about/" | relURL)) }}
+        {{ $category := "Pages" }}
+        {{ if eq .Type "project" }}{{ $category = "Research" }}
+        {{ else if eq .Type "course" }}{{ $category = "Teaching" }}
+        {{ else if eq .Type "demonstrator" }}{{ $category = "Demonstrators" }}
+        {{ else if eq .Section "posts" }}{{ $category = "News" }}
+        {{ else if eq .Section "openings" }}{{ $category = "Openings" }}
+        {{ else if eq .Section "thesis-topics" }}{{ $category = "Research topics" }}
+        {{ else if eq .Section "supervisions" }}{{ $category = "Supervisions" }}{{ end }}
+        <div data-category="{{ $category }}" data-url="{{ .RelPermalink }}">
+            <span class="index-title">{{ .Title }}</span>
+            <span class="index-summary">{{ .Description | default (.Plain | truncate 220) }}</span>
+            <span class="index-text">{{ .Plain }}</span>
+        </div>
+    {{ end }}
+{{ end }}
+{{ range .Site.Data.publications }}
+    <div data-category="Publications" data-url="{{ "publications/" | relURL }}" data-publication="{{ .title }}">
+        <span class="index-title">{{ .title }}</span>
+        <span class="index-summary">{{ range $i, $author := .authors }}{{ if $i }}, {{ end }}{{ $author.name }}{{ end }} · {{ .year }} · {{ .details }}</span>
+        <span class="index-text">{{ .category }} {{ .key }}</span>
+    </div>
+{{ end }}
+</template>
+<script defer src="{{ "js/search.js" | relURL }}"></script>
+{{ end }}

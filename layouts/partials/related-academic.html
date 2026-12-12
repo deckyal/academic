@@ -1,0 +1,43 @@
+{{/* Relationships are declared on demonstrators, using content filenames without .md. */}}
+{{ $page := .page }}
+{{ $kind := .kind }}
+{{ $key := "project_slugs" }}
+{{ $otherKey := "course_slugs" }}
+{{ $otherPrefix := "/teaching/" }}
+{{ $otherTitle := "Associated courses" }}
+{{ if eq $kind "course" }}
+    {{ $key = "course_slugs" }}
+    {{ $otherKey = "project_slugs" }}
+    {{ $otherPrefix = "/research/projects/" }}
+    {{ $otherTitle = "Associated research projects" }}
+{{ end }}
+{{ $demos := slice }}
+{{ $related := slice }}
+{{ $seen := slice }}
+{{ with $page.File }}
+    {{ $slug := .ContentBaseName }}
+    {{ range where $page.Site.RegularPages "Type" "demonstrator" }}
+        {{ $demo := . }}
+        {{ if and (not .Draft) (in (index .Params $key | default (slice)) $slug) }}
+            {{ $demos = $demos | append . }}
+            {{ range index $demo.Params $otherKey }}
+                {{ with $page.Site.GetPage (printf "%s%s" $otherPrefix .) }}
+                    {{ if and (not .Draft) (not (in $seen .RelPermalink)) }}
+                        {{ $seen = $seen | append .RelPermalink }}
+                        {{ $related = $related | append . }}
+                    {{ end }}
+                {{ end }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+{{ with $demos }}
+    <section><h2>Associated demonstrators</h2><ul>
+        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.description }} — {{ . }}{{ end }}</li>{{ end }}
+    </ul></section>
+{{ end }}
+{{ with $related }}
+    <section><h2>{{ $otherTitle }}</h2><ul>
+        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+    </ul></section>
+{{ end }}

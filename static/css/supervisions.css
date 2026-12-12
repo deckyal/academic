@@ -1,0 +1,31 @@
+ .supervision-list li { margin-bottom: .65rem; }
+.supervision-list select { font: inherit; color: inherit; background: transparent; padding: .3rem; }
+.supervision-list [hidden] { display: none !important; }
+.supervision-photo { max-width: 120px; height: auto; }
+.supervision-list dt { font-weight: bold; }
+.supervision-list dd { margin: 0 0 .6rem; }
+
+/* Compact two-column records within each academic level. */
+.supervision-list [data-level] > ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem 1rem;
+    list-style: none;
+    padding: 0;
+    margin: .4rem 0 1rem;
+}
+.supervision-list [data-level] > ul > li {
+    margin: 0;
+    padding: .5rem .65rem;
+    border: 1px solid currentColor;
+    border-color: color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    font-size: .92rem;
+}
+.supervision-list [data-level] > ul > li > a { font-weight: 600; }
+.supervision-list [data-level] > ul > li > .muted { font-size: .85em; }
+@media (max-width: 700px) {
+    .supervision-list [data-level] > ul { grid-template-columns: minmax(0, 1fr); }
+}

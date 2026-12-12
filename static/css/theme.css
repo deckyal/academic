@@ -1,0 +1,64 @@
+/* Appearance selector and shared theme colours. */
+:root {
+    color-scheme: light;
+    --background: #ffffff;
+    --muted-text: #526475;
+}
+
+/* Automatic mode follows the system unless explicitly overridden. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --background: #141c25;
+        --primary: #e1eaf2;
+        --accent: #9bbfdd;
+        --header: #203345;
+        --surface: #202d3b;
+        --line: #405366;
+        --ink: #d5dee7;
+        --muted-text: #aebdcb;
+    }
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #141c25;
+    --primary: #e1eaf2;
+    --accent: #9bbfdd;
+    --header: #203345;
+    --surface: #202d3b;
+    --line: #405366;
+    --ink: #d5dee7;
+    --muted-text: #aebdcb;
+}
+body, .dropdown, #pub-list input, #pub-list select {
+    background: var(--background);
+    color: var(--ink);
+}
+.muted, footer, .project-meta, nav .project-menu-label {
+    color: var(--muted-text);
+}
+nav .project-submenu-links {
+    border-color: var(--line);
+}
+#theme-mode, main button {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+#theme-mode {
+    font-size: 13px;
+    cursor: pointer;
+}
+#theme-mode:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+pre {
+    background: var(--surface);
+    color: var(--ink);
+    padding: 10px;
+    overflow-x: auto;
+}

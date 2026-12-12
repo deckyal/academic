@@ -1,0 +1,19 @@
+{{ define "main" }}
+    <link rel="stylesheet" href="{{ "css/posts.css" | relURL }}">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ range (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
+        <article class="academic-post-card">
+            {{ $post := . }}
+            {{ with .Params.image }}
+                <a class="post-thumb" href="{{ $post.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $post.Params.image_alt | default $post.Title }}" loading="lazy"></a>
+            {{ end }}
+            <div class="post-copy">
+                <p class="muted">{{ .Date.Format "2 January 2006" }} · {{ .Params.category | default "News" }}{{ if .Draft }} · Draft{{ end }}</p>
+                <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 240 }}{{ end }}</p>
+                <a href="{{ .RelPermalink }}">Read more →</a>
+            </div>
+        </article>
+    {{ end }}
+{{ end }}

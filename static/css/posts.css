@@ -1,0 +1,52 @@
+.academic-post-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid #ddd;
+}
+.academic-post-card .post-thumb {
+    flex: 0 0 180px;
+    display: block;
+}
+.academic-post-card .post-thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 4px;
+}
+.academic-post-card .post-copy {
+    flex: 1;
+    min-width: 0;
+}
+.academic-post-card h2 {
+    margin: .25rem 0 .5rem;
+    font-size: 1.25rem;
+}
+.academic-post-card p {
+    margin: .3rem 0 .6rem;
+}
+.academic-post img {
+    max-width: 100%;
+    height: auto;
+}
+.academic-post .post-hero {
+    display: block;
+    width: auto;
+    max-height: 520px;
+    margin: 1.2rem auto;
+    object-fit: contain;
+    border-radius: 4px;
+}
+@media (max-width:600px) {
+    .academic-post-card {
+        flex-direction: column;
+        gap: .7rem;
+    }
+    .academic-post-card .post-thumb {
+        flex: auto;
+        width: 100%;
+        max-width: 340px;
+    }
+}

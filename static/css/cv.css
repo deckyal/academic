@@ -1,0 +1,10 @@
+/* Academic CV timeline, using existing theme colours. */
+.cv-page h2 { margin-top: 2rem; font-size: 1.5rem; }
+.cv-page .cv-timeline { list-style: none; padding: 0; margin: 1rem 0 2rem; }
+.cv-timeline > li { display: grid; grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr); gap: 1rem; margin: 0; }
+.cv-date { color: var(--primary); font-weight: 600; padding-top: .2rem; font-size: .9rem; }
+.cv-entry { position: relative; border-left: 2px solid var(--line); padding: 0 0 1.5rem 1.25rem; }
+.cv-entry::before { content: ""; position: absolute; top: .45rem; left: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+.cv-entry h3 { font-size: 1.1rem; margin: 0 0 .35rem; }
+.cv-entry p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .cv-timeline > li { grid-template-columns: 1fr; gap: .35rem; } .cv-date { padding-left: 1.25rem; } }

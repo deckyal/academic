@@ -1,0 +1,28 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/projects.css" | relURL }}">
+<h1>{{ .Title }}</h1>
+{{ with .Content }}<div class="research-panel">{{ . }}</div>{{ end }}
+{{ $pages := .RegularPages.ByWeight }}
+{{ range slice "Ongoing" "Completed" "Proposed" "Other" }}
+    {{ $status := . }}
+    {{ $group := where $pages "Params.status" $status }}
+    {{ if eq $status "Other" }}{{ $group = where $pages "Params.status" "not in" (slice "Ongoing" "Completed" "Proposed") }}{{ end }}
+    {{ if $group }}
+        <h2>{{ $status }} Projects</h2>
+        <div class="research-grid">
+        {{ range $group }}
+            <article class="project-card">
+                {{ $project := . }}
+                <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                {{ with .Params.period }}<p class="project-meta">{{ . }}</p>{{ end }}
+                {{ with .Params.image }}<a href="{{ $project.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $project.Params.image_alt | default $project.Title }}" loading="lazy"></a>{{ end }}
+                <p>{{ .Params.description | default (.Summary | plainify | truncate 200) }}</p>
+                {{ with .Params.role }}<p class="project-meta">{{ . }}</p>{{ end }}
+                {{ with .Params.funding }}<p class="project-meta">{{ . }}</p>{{ end }}
+                <a class="project-more" href="{{ .RelPermalink }}">Project details →</a>
+            </article>
+        {{ end }}
+        </div>
+    {{ end }}
+{{ end }}
+{{ end }}

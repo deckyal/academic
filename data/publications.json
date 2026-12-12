@@ -1,0 +1,730 @@
+[
+  {
+    "key": "dinh2026variational",
+    "title": "Variational Contrastive Learning for Skeleton-based Action Recognition",
+    "authors": [
+      {
+        "name": "Dang Dinh Nguyen",
+        "highlight": false
+      },
+      {
+        "name": "Decky Aspandi Latif",
+        "highlight": true
+      },
+      {
+        "name": "Titus Zaharia",
+        "highlight": false
+      }
+    ],
+    "year": "2026",
+    "category": "Preprints and technical reports",
+    "details": "arXiv e-prints, arXiv–2601, 2026",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2601.07666"
+      }
+    ],
+    "bibtex": "@article{dinh2026variational,\n  title={Variational Contrastive Learning for Skeleton-based Action Recognition},\n  author={Dinh Nguyen, Dang and Aspandi Latif, Decky and Zaharia, Titus},\n  journal={arXiv e-prints},\n  pages={arXiv--2601},\n  year={2026}\n}"
+  },
+  {
+    "key": "nguyen2026frequency",
+    "title": "Frequency-Aware Text-to-Motion Generation",
+    "authors": [
+      {
+        "name": "Dang Dinh Nguyen",
+        "highlight": false
+      },
+      {
+        "name": "Decky Aspandi Latif",
+        "highlight": true
+      },
+      {
+        "name": "Titus Zaharia",
+        "highlight": false
+      }
+    ],
+    "year": "2026",
+    "category": "Preprints and technical reports",
+    "details": "arXiv preprint arXiv:2611.35805, 2026",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2611.35805"
+      }
+    ],
+    "bibtex": "@article{nguyen2026frequency,\n  title={Frequency-Aware Text-to-Motion Generation},\n  author={Nguyen, Dang Dinh and Latif, Decky Aspandi and Zaharia, Titus},\n  journal={arXiv preprint arXiv:2611.35805},\n  year={2026}\n}"
+  },
+  {
+    "key": "hanna2025mi",
+    "title": "MI-Cap: A multi-modal interpretable model for video captioning",
+    "authors": [
+      {
+        "name": "Antoine Hanna-Asaad",
+        "highlight": false
+      },
+      {
+        "name": "Decky Aspandi-Latif",
+        "highlight": true
+      },
+      {
+        "name": "Titus Zaharia",
+        "highlight": false
+      }
+    ],
+    "year": "2025",
+    "category": "Conference papers",
+    "details": "2025 International Conference on Content-Based Multimedia Indexing (CBMI), 1–8, 2025",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1109/CBMI66578.2025.11339325"
+      },
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2411.06872"
+      }
+    ],
+    "bibtex": "@inproceedings{hanna2025mi,\n  title={MI-Cap: A multi-modal interpretable model for video captioning},\n  author={Hanna-Asaad, Antoine and Aspandi-Latif, Decky and Zaharia, Titus},\n  booktitle={2025 International Conference on Content-Based Multimedia Indexing (CBMI)},\n  pages={1--8},\n  year={2025},\n  organization={IEEE}\n}"
+  },
+  {
+    "key": "allemand2024deep",
+    "title": "Deep self-supervised learning with visualisation for automatic gesture recognition",
+    "authors": [
+      {
+        "name": "Fabien Allemand",
+        "highlight": false
+      },
+      {
+        "name": "Alessio Mazzela",
+        "highlight": false
+      },
+      {
+        "name": "Jun Villette",
+        "highlight": false
+      },
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Titus Zaharia",
+        "highlight": false
+      }
+    ],
+    "year": "2024",
+    "category": "Preprints and technical reports",
+    "details": "arXiv preprint arXiv:2406.12440, 2024",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2406.12440"
+      }
+    ],
+    "bibtex": "@article{allemand2024deep,\n  title={Deep self-supervised learning with visualisation for automatic gesture recognition},\n  author={Allemand, Fabien and Mazzela, Alessio and Villette, Jun and Aspandi, Decky and Zaharia, Titus},\n  journal={arXiv preprint arXiv:2406.12440},\n  year={2024}\n}"
+  },
+  {
+    "key": "baier2023relinet",
+    "title": "ReLiNet: Stable and Explainable Multistep Prediction with Recurrent Linear Parameter Varying Networks.",
+    "authors": [
+      {
+        "name": "Alexandra Baier",
+        "highlight": false
+      },
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Steffen Staab",
+        "highlight": false
+      }
+    ],
+    "year": "2023",
+    "category": "Conference papers",
+    "details": "IJCAI, 3461–3469, 2023",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.24963/ijcai.2023/385"
+      }
+    ],
+    "bibtex": "@inproceedings{baier2023relinet,\n  title={ReLiNet: Stable and Explainable Multistep Prediction with Recurrent Linear Parameter Varying Networks.},\n  author={Baier, Alexandra and Aspandi, Decky and Staab, Steffen},\n  booktitle={IJCAI},\n  pages={3461--3469},\n  year={2023}\n}"
+  },
+  {
+    "key": "aspandi2022audio",
+    "title": "Audio-visual gated-sequenced neural networks for affect recognition",
+    "authors": [
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Federico Sukno",
+        "highlight": false
+      },
+      {
+        "name": "Björn W Schuller",
+        "highlight": false
+      },
+      {
+        "name": "Xavier Binefa",
+        "highlight": false
+      }
+    ],
+    "year": "2023",
+    "category": "Journal articles",
+    "details": "IEEE Transactions on Affective Computing, 14(3), 2193–2208, 2023",
+    "links": [],
+    "bibtex": "@article{aspandi2022audio,\n  title={Audio-visual gated-sequenced neural networks for affect recognition},\n  author={Aspandi, Decky and Sukno, Federico and Schuller, Bj{\\\"o}rn W and Binefa, Xavier},\n  journal={IEEE Transactions on Affective Computing},\n  volume={14},\n  number={3},\n  pages={2193--2208},\n  year={2022},\n  publisher={IEEE}\n}"
+  },
+  {
+    "key": "aspandi2022user",
+    "title": "User Interaction Analysis through Contrasting Websites Experience",
+    "authors": [
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Sarah Doosdal",
+        "highlight": false
+      },
+      {
+        "name": "Victor Ülger",
+        "highlight": false
+      },
+      {
+        "name": "Lukas Gillich",
+        "highlight": false
+      },
+      {
+        "name": "Steffen Staab",
+        "highlight": false
+      }
+    ],
+    "year": "2022",
+    "category": "Preprints and technical reports",
+    "details": "arXiv preprint arXiv:2201.03638, 2022",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2201.03638"
+      }
+    ],
+    "bibtex": "@article{aspandi2022user,\n  title={User Interaction Analysis through Contrasting Websites Experience},\n  author={Aspandi, Decky and Doosdal, Sarah and {\\\"U}lger, Victor and Gillich, Lukas and Staab, Steffen},\n  journal={arXiv preprint arXiv:2201.03638},\n  year={2022}\n}"
+  },
+  {
+    "key": "frank2022robust",
+    "title": "Robust Recurrent Neural Network to Identify Ship Motion in Open Water with Performance Guarantees–Technical Report",
+    "authors": [
+      {
+        "name": "Daniel Frank",
+        "highlight": false
+      },
+      {
+        "name": "Decky Aspandi Latif",
+        "highlight": true
+      },
+      {
+        "name": "Michael Muehlebach",
+        "highlight": false
+      },
+      {
+        "name": "Benjamin Unger",
+        "highlight": false
+      },
+      {
+        "name": "Steffen Staab",
+        "highlight": false
+      }
+    ],
+    "year": "2022",
+    "category": "Preprints and technical reports",
+    "details": "arXiv preprint arXiv:2212.05781, 2022",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2212.05781"
+      }
+    ],
+    "bibtex": "@article{frank2022robust,\n  title={Robust Recurrent Neural Network to Identify Ship Motion in Open Water with Performance Guarantees--Technical Report},\n  author={Frank, Daniel and Latif, Decky Aspandi and Muehlebach, Michael and Unger, Benjamin and Staab, Steffen},\n  journal={arXiv preprint arXiv:2212.05781},\n  year={2022}\n}"
+  },
+  {
+    "key": "zhang2022predicting",
+    "title": "Predicting eye gaze location on websites",
+    "authors": [
+      {
+        "name": "Ciheng Zhang",
+        "highlight": false
+      },
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Steffen Staab",
+        "highlight": false
+      }
+    ],
+    "year": "2022",
+    "category": "Preprints and technical reports",
+    "details": "arXiv preprint arXiv:2211.08074, 2022",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.5220/0011747300003417"
+      },
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2211.08074"
+      }
+    ],
+    "bibtex": "@article{zhang2022predicting,\n  title={Predicting eye gaze location on websites},\n  author={Zhang, Ciheng and Aspandi, Decky and Staab, Steffen},\n  journal={arXiv preprint arXiv:2211.08074},\n  year={2022}\n}"
+  },
+  {
+    "key": "rodriguez2021machine",
+    "title": "Machine learning-based lie detector applied to a novel annotated game dataset",
+    "authors": [
+      {
+        "name": "Nuria Rodriguez-Diaz",
+        "highlight": false
+      },
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Federico M Sukno",
+        "highlight": false
+      },
+      {
+        "name": "Xavier Binefa",
+        "highlight": false
+      }
+    ],
+    "year": "2022",
+    "category": "Journal articles",
+    "details": "Future Internet, 14(1), 2, 2022",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.3390/fi14010002"
+      }
+    ],
+    "bibtex": "@article{rodriguez2021machine,\n  title={Machine learning-based lie detector applied to a novel annotated game dataset},\n  author={Rodriguez-Diaz, Nuria and Aspandi, Decky and Sukno, Federico M and Binefa, Xavier},\n  journal={Future Internet},\n  volume={14},\n  number={1},\n  pages={2},\n  year={2021},\n  publisher={MDPI}\n}"
+  },
+  {
+    "key": "joshi2022look",
+    "title": "Look-alike humans identified by facial recognition algorithms show genetic similarities",
+    "authors": [
+      {
+        "name": "Ricky S Joshi",
+        "highlight": false
+      },
+      {
+        "name": "Maria Rigau",
+        "highlight": false
+      },
+      {
+        "name": "Carlos A García-Prieto",
+        "highlight": false
+      },
+      {
+        "name": "Manuel Castro de Moura",
+        "highlight": false
+      },
+      {
+        "name": "David Piñeyro",
+        "highlight": false
+      },
+      {
+        "name": "Sebastian Moran",
+        "highlight": false
+      },
+      {
+        "name": "Veronica Davalos",
+        "highlight": false
+      },
+      {
+        "name": "Pablo Carrión",
+        "highlight": false
+      },
+      {
+        "name": "Manuel Ferrando-Bernal",
+        "highlight": false
+      },
+      {
+        "name": "Iñigo Olalde",
+        "highlight": false
+      },
+      {
+        "name": "others",
+        "highlight": false
+      }
+    ],
+    "year": "2022",
+    "category": "Journal articles",
+    "details": "Cell Reports, 40(8), 2022",
+    "links": [],
+    "bibtex": "@article{joshi2022look,\n  title={Look-alike humans identified by facial recognition algorithms show genetic similarities},\n  author={Joshi, Ricky S and Rigau, Maria and Garc{\\'\\i}a-Prieto, Carlos A and de Moura, Manuel Castro and Pi{\\~n}eyro, David and Moran, Sebastian and Davalos, Veronica and Carri{\\'o}n, Pablo and Ferrando-Bernal, Manuel and Olalde, I{\\~n}igo and others},\n  journal={Cell Reports},\n  volume={40},\n  number={8},\n  year={2022},\n  publisher={Elsevier}\n}"
+  },
+  {
+    "key": "schneider2022detecting",
+    "title": "Detecting anomalies within time series using local neural transformations",
+    "authors": [
+      {
+        "name": "Tim Schneider",
+        "highlight": false
+      },
+      {
+        "name": "Chen Qiu",
+        "highlight": false
+      },
+      {
+        "name": "Marius Kloft",
+        "highlight": false
+      },
+      {
+        "name": "Decky Aspandi Latif",
+        "highlight": true
+      },
+      {
+        "name": "Steffen Staab",
+        "highlight": false
+      },
+      {
+        "name": "Stephan Mandt",
+        "highlight": false
+      },
+      {
+        "name": "Maja Rudolph",
+        "highlight": false
+      }
+    ],
+    "year": "2022",
+    "category": "Preprints and technical reports",
+    "details": "arXiv preprint arXiv:2202.03944, 2022",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2202.03944"
+      }
+    ],
+    "bibtex": "@article{schneider2022detecting,\n  title={Detecting anomalies within time series using local neural transformations},\n  author={Schneider, Tim and Qiu, Chen and Kloft, Marius and Latif, Decky Aspandi and Staab, Steffen and Mandt, Stephan and Rudolph, Maja},\n  journal={arXiv preprint arXiv:2202.03944},\n  year={2022}\n}"
+  },
+  {
+    "key": "joaquim2021short",
+    "title": "Short-term impact of polarity therapy on physiological signals in chronic anxiety patients",
+    "authors": [
+      {
+        "name": "Comas Joaquim",
+        "highlight": false
+      },
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Manel Ballester",
+        "highlight": false
+      },
+      {
+        "name": "Francesc Carreas",
+        "highlight": false
+      },
+      {
+        "name": "Lluis Ballester",
+        "highlight": false
+      },
+      {
+        "name": "Xavier Binefa",
+        "highlight": false
+      }
+    ],
+    "year": "2021",
+    "category": "Conference papers",
+    "details": "2021 IEEE 9th International Conference on Bioinformatics and Computational Biology (ICBCB), 180–186, 2021",
+    "links": [],
+    "bibtex": "@inproceedings{joaquim2021short,\n  title={Short-term impact of polarity therapy on physiological signals in chronic anxiety patients},\n  author={Joaquim, Comas and Aspandi, Decky and Ballester, Manel and Carreas, Francesc and Ballester, Lluis and Binefa, Xavier},\n  booktitle={2021 IEEE 9th International Conference on Bioinformatics and Computational Biology (ICBCB)},\n  pages={180--186},\n  year={2021},\n  organization={IEEE}\n}"
+  },
+  {
+    "key": "aspandi2021deep",
+    "title": "Deep spatio-temporal neural network for facial analysis",
+    "authors": [
+      {
+        "name": "Decky Aspandi Latif",
+        "highlight": true
+      }
+    ],
+    "year": "2021",
+    "category": "PhD thesis",
+    "details": "Universitat Pompeu Fabra, 2021",
+    "links": [],
+    "bibtex": "@phdthesis{aspandi2021deep,\n  title={Deep spatio-temporal neural network for facial analysis},\n  author={Aspandi Latif, Decky},\n  year={2021},\n  school={Universitat Pompeu Fabra}\n}"
+  },
+  {
+    "key": "aspandi2021composite",
+    "title": "Composite recurrent network with internal denoising for facial alignment in still and video images in the wild",
+    "authors": [
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Oriol Martinez",
+        "highlight": false
+      },
+      {
+        "name": "Federico Sukno",
+        "highlight": false
+      },
+      {
+        "name": "Xavier Binefa",
+        "highlight": false
+      }
+    ],
+    "year": "2021",
+    "category": "Journal articles",
+    "details": "Image and Vision Computing, 111, 104189, 2021",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1016/j.imavis.2021.104189"
+      }
+    ],
+    "bibtex": "@article{aspandi2021composite,\n  title={Composite recurrent network with internal denoising for facial alignment in still and video images in the wild},\n  author={Aspandi, Decky and Martinez, Oriol and Sukno, Federico and Binefa, Xavier},\n  journal={Image and Vision Computing},\n  volume={111},\n  pages={104189},\n  year={2021},\n  publisher={Elsevier}\n}"
+  },
+  {
+    "key": "aspandi2021enhanced",
+    "title": "An Enhanced Adversarial Network with Combined Latent Features for Spatio-Temporal Facial Affect Estimation in the Wild",
+    "authors": [
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Federico Sukno",
+        "highlight": false
+      },
+      {
+        "name": "Björn Schuller",
+        "highlight": false
+      },
+      {
+        "name": "Xavier Binefa",
+        "highlight": false
+      }
+    ],
+    "year": "2021",
+    "category": "Conference papers",
+    "details": "2021 16th International Joint Conference on Computer Vision, Imaging and Computer Graphics Theory and Applications (VISAPP), 4, 172–181, 2021",
+    "links": [],
+    "bibtex": "@inproceedings{aspandi2021enhanced,\n  title={An Enhanced Adversarial Network with Combined Latent Features for Spatio-Temporal Facial Affect Estimation in the Wild},\n  author={Aspandi, Decky and Sukno, Federico and Schuller, Bj{\\\"o}rn and Binefa, Xavier},\n  booktitle={2021 16th International Joint Conference on Computer Vision, Imaging and Computer Graphics Theory and Applications (VISAPP)},\n  volume={4},\n  pages={172--181},\n  year={2021}\n}"
+  },
+  {
+    "key": "aspandi2020latent",
+    "title": "Latent-based adversarial neural networks for facial affect estimations",
+    "authors": [
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Adria Mallol-Ragolta",
+        "highlight": false
+      },
+      {
+        "name": "Björn Schuller",
+        "highlight": false
+      },
+      {
+        "name": "Xavier Binefa",
+        "highlight": false
+      }
+    ],
+    "year": "2020",
+    "category": "Conference papers",
+    "details": "2020 15th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2020), 606–610, 2020",
+    "links": [],
+    "bibtex": "@inproceedings{aspandi2020latent,\n  title={Latent-based adversarial neural networks for facial affect estimations},\n  author={Aspandi, Decky and Mallol-Ragolta, Adria and Schuller, Bj{\\\"o}rn and Binefa, Xavier},\n  booktitle={2020 15th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2020)},\n  pages={606--610},\n  year={2020},\n  organization={IEEE}\n}"
+  },
+  {
+    "key": "comas2020end",
+    "title": "End-to-end facial and physiological model for Affective Computing and applications",
+    "authors": [
+      {
+        "name": "Joaquim Comas",
+        "highlight": false
+      },
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Xavier Binefa",
+        "highlight": false
+      }
+    ],
+    "year": "2020",
+    "category": "Conference papers",
+    "details": "2020 15th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2020), 2020",
+    "links": [],
+    "bibtex": "@inproceedings{comas2020end,\n  title={End-to-end facial and physiological model for Affective Computing and applications},\n  author={Comas, Joaquim and Aspandi, Decky and Binefa, Xavier},\n  booktitle={2020 15th IEEE International Conference on Automatic Face and Gesture Recognition (FG 2020)},\n  year={2020}\n}"
+  },
+  {
+    "key": "aspandi2020adversarial",
+    "title": "Adversarial-based neural networks for affect estimations in the wild",
+    "authors": [
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Adria Mallol-Ragolta",
+        "highlight": false
+      },
+      {
+        "name": "Björn Schuller",
+        "highlight": false
+      },
+      {
+        "name": "Xavier Binefa",
+        "highlight": false
+      }
+    ],
+    "year": "2020",
+    "category": "Preprints and technical reports",
+    "details": "arXiv preprint arXiv:2002.00883, 2020",
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2002.00883"
+      }
+    ],
+    "bibtex": "@article{aspandi2020adversarial,\n  title={Adversarial-based neural networks for affect estimations in the wild},\n  author={Aspandi, Decky and Mallol-Ragolta, Adria and Schuller, Bj{\\\"o}rn and Binefa, Xavier},\n  journal={arXiv preprint arXiv:2002.00883},\n  year={2020}\n}"
+  },
+  {
+    "key": "aspandi2019robust",
+    "title": "Robust facial alignment with internal denoising auto-encoder",
+    "authors": [
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Oriol Martinez",
+        "highlight": false
+      },
+      {
+        "name": "Federico Sukno",
+        "highlight": false
+      },
+      {
+        "name": "Xavier Binefa",
+        "highlight": false
+      }
+    ],
+    "year": "2019",
+    "category": "Conference papers",
+    "details": "2019 16th Conference on Computer and Robot Vision (CRV), 143–150, 2019",
+    "links": [],
+    "bibtex": "@inproceedings{aspandi2019robust,\n  title={Robust facial alignment with internal denoising auto-encoder},\n  author={Aspandi, Decky and Martinez, Oriol and Sukno, Federico and Binefa, Xavier},\n  booktitle={2019 16th Conference on Computer and Robot Vision (CRV)},\n  pages={143--150},\n  year={2019},\n  organization={IEEE}\n}"
+  },
+  {
+    "key": "aspandi2019heatmap",
+    "title": "Heatmap-guided balanced deep convolution networks for family classification in the wild",
+    "authors": [
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Oriol Martinez",
+        "highlight": false
+      },
+      {
+        "name": "Xavier Binefa",
+        "highlight": false
+      }
+    ],
+    "year": "2019",
+    "category": "Conference papers",
+    "details": "2019 14th IEEE International Conference on Automatic Face & Gesture Recognition (FG 2019), 1–5, 2019",
+    "links": [],
+    "bibtex": "@inproceedings{aspandi2019heatmap,\n  title={Heatmap-guided balanced deep convolution networks for family classification in the wild},\n  author={Aspandi, Decky and Martinez, Oriol and Binefa, Xavier},\n  booktitle={2019 14th IEEE International Conference on Automatic Face \\& Gesture Recognition (FG 2019)},\n  pages={1--5},\n  year={2019},\n  organization={IEEE}\n}"
+  },
+  {
+    "key": "aspandi2019fully",
+    "title": "Fully end-to-end composite recurrent convolution network for deformable facial tracking in the wild",
+    "authors": [
+      {
+        "name": "Decky Aspandi",
+        "highlight": true
+      },
+      {
+        "name": "Oriol Martínez",
+        "highlight": false
+      },
+      {
+        "name": "Federico Mateo Sukno",
+        "highlight": false
+      },
+      {
+        "name": "Xavier Binefa i Valls",
+        "highlight": false
+      }
+    ],
+    "year": "2019",
+    "category": "Conference papers",
+    "details": "Proceedings of the 14th IEEE International Conference on Automatic Face and Gesture Recognition; 2019 May 14-18; Lille, France.[New York]: IEEE; 2019., 2019",
+    "links": [],
+    "bibtex": "@inproceedings{aspandi2019fully,\n  title={Fully end-to-end composite recurrent convolution network for deformable facial tracking in the wild},\n  author={Aspandi, Decky and Mart{\\'\\i}nez, Oriol and Sukno, Federico Mateo and Binefa i Valls, Xavier},\n  booktitle={Proceedings of the 14th IEEE International Conference on Automatic Face and Gesture Recognition; 2019 May 14-18; Lille, France.[New York]: IEEE; 2019.},\n  year={2019},\n  organization={Institute of Electrical and Electronics Engineers (IEEE)}\n}"
+  },
+  {
+    "key": "latif2016sistem",
+    "title": "Sistem Penunjang Keputusan Pemilihan Program Studi Di Universitas Mulawarman Menggunakan Metode Promethee.",
+    "authors": [
+      {
+        "name": "Decky Aspandi Latif",
+        "highlight": true
+      },
+      {
+        "name": "Hamdani Hamdani",
+        "highlight": false
+      },
+      {
+        "name": "Yulianto Yulianto",
+        "highlight": false
+      }
+    ],
+    "year": "2016",
+    "category": "Journal articles",
+    "details": "Informatika Mulawarman: Jurnal Ilmiah Ilmu Komputer, 8(2), 61–64, 2016",
+    "links": [],
+    "bibtex": "@article{latif2016sistem,\n  title={Sistem Penunjang Keputusan Pemilihan Program Studi Di Universitas Mulawarman Menggunakan Metode Promethee.},\n  author={Latif, Decky Aspandi and Hamdani, Hamdani and Yulianto, Yulianto},\n  journal={Informatika Mulawarman: Jurnal Ilmiah Ilmu Komputer},\n  volume={8},\n  number={2},\n  pages={61--64},\n  year={2016}\n}"
+  },
+  {
+    "key": "latif2014texture",
+    "title": "Texture Based Classification Of High Resolution Remotely Sensed Imagery Using Weber Local Descriptor",
+    "authors": [
+      {
+        "name": "Decky Aspandi Latif",
+        "highlight": true
+      },
+      {
+        "name": "Sally Goldin",
+        "highlight": false
+      },
+      {
+        "name": "Sumaryono",
+        "highlight": false
+      }
+    ],
+    "year": "2014",
+    "category": "Conference papers",
+    "details": "Asia GIS 2014 International Conference, 10, 057, 2014",
+    "links": [],
+    "bibtex": "@inproceedings{latif2014texture,\n  title={Texture Based Classification Of High Resolution Remotely Sensed Imagery Using Weber Local Descriptor},\n  author={Latif, Decky Aspandi and Goldin, Sally and Sumaryono},\n  booktitle={Asia GIS 2014 International Conference},\n  volume={10},\n  pages={057},\n  year={2014}\n}"
+  }
+]

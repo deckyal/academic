@@ -1,0 +1,7 @@
+/* Compact, wrapping breadcrumbs using the existing theme palette. */
+main nav.breadcrumbs { display: block; margin: 0 0 1rem; font-size: .82rem; color: var(--muted-text, #526475); }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; list-style: none; padding: 0; margin: 0; }
+.breadcrumbs li { display: inline; margin: 0; overflow-wrap: anywhere; }
+.breadcrumbs li + li::before { content: "›"; margin-right: .35rem; color: var(--muted-text, #526475); }
+.breadcrumbs a { color: var(--accent, #245c85); text-decoration: none; padding: 0; }
+.breadcrumbs a:hover, .breadcrumbs a:focus-visible { text-decoration: underline; }

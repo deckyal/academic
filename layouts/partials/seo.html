@@ -1,0 +1,26 @@
+{{- $title := printf "%s | %s" .Title .Site.Title -}}
+{{- $description := .Description | default (.Summary | plainify | htmlUnescape | truncate 155) -}}
+{{- if .IsHome -}}
+    {{- $title = printf "%s — Associate Professor" .Site.Title -}}
+    {{- $description = "Associate Professor at Télécom SudParis, Institut Polytechnique de Paris. Research in artificial intelligence, computer vision, deep learning and human motion modelling." -}}
+{{- end -}}
+{{- $description = $description | default (printf "%s — %s" .Title .Site.Title) -}}
+{{- $image := "images/decky.webp" -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ if or .Draft (eq .RelPermalink ("search/" | relURL)) }}<meta name="robots" content="noindex, follow">{{ end }}
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:type" content="{{ if eq .Section "posts" }}article{{ else }}website{{ end }}">
+<meta property="og:image" content="{{ $image | absURL }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $image | absURL }}">
+{{ if .IsHome }}
+    {{ $person := dict "@context" "https://schema.org" "@type" "Person" "name" .Site.Title "url" .Site.BaseURL "jobTitle" "Associate Professor" "image" ("images/decky.webp" | absURL) "affiliation" (dict "@type" "Organization" "name" "Télécom SudParis") "sameAs" (slice "https://www.linkedin.com/in/decky-aspandi-latif/" "https://scholar.google.com/citations?user=wwotiuEAAAAJ" "https://github.com/deckyal") }}
+    <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{ end }}

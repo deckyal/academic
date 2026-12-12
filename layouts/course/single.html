@@ -1,0 +1,54 @@
+{{ define "main" }}
+    <article>
+        <p><a href="{{ "teaching-overview/" | relURL }}">Teaching</a> / {{ if eq .Params.status "Past" }}<a href="{{ "past-teaching/" | relURL }}">Past Teaching</a>{{ else }}<a href="{{ "ongoing-teaching/" | relURL }}">Ongoing Teaching</a>{{ end }}</p>
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.image }}
+            <img src="{{ . | relURL }}" alt="" style="max-width:100%">
+        {{ end }}
+        {{ range slice "institution" "programme" "academic_year" "hours" "language" "status" }}
+            {{ $key := . }}
+            {{ with index $.Params $key }}
+                <p><strong>{{ $key | humanize }}:</strong> {{ . }}</p>
+            {{ end }}
+        {{ end }}
+        {{ .Content }}
+        {{ with .Params.learning_objectives }}
+            <h2>Learning objectives</h2>
+            <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+        {{ end }}
+        {{ range $section := slice (dict "key" "lecture_materials" "title" "Lecture materials (CM)") (dict "key" "practical_exercises" "title" "Practical exercises (TP)") (dict "key" "demonstrations" "title" "Demonstrations") (dict "key" "additional_resources" "title" "Additional resources") (dict "key" "restricted_resources" "title" "Restricted resources") }}
+            {{ with index $.Params $section.key }}
+                <section>
+                    <h2>{{ $section.title }}</h2>
+                    <ul>
+                        {{ range . }}
+                            <li style="margin-bottom: 0.8rem;">
+                                <strong>{{ .title }}</strong>
+                                {{ with .academic_year }}<span class="muted"> · {{ . }}</span>{{ end }}
+                                {{ with .description }}<div>{{ . }}</div>{{ end }}
+                                {{ with .file }}<a href="{{ . | relURL }}">Download file</a>{{ end }}
+                                {{ if and .file .url }} · {{ end }}
+                                {{ with .url }}<a href="{{ . | relURL }}">Open resource</a>{{ end }}
+                            </li>
+                        {{ end }}
+                    </ul>
+                </section>
+            {{ end }}
+        {{ end }}
+        {{ with .Params.software }}
+            <h2>Software requirements</h2>
+            <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+        {{ end }}
+        {{ with .Params.resources }}
+            <h2>Teaching materials and resources</h2>
+            <ul>
+                {{ range . }}
+                    <li>
+                        <a href="{{ .url | relURL }}">{{ .title }}</a>
+                    </li>
+                {{ end }}
+            </ul>
+        {{ end }}
+        {{ partial "related-academic.html" (dict "page" . "kind" "course") }}
+    </article>
+{{ end }}

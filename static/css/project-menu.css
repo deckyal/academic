@@ -1,0 +1,26 @@
+nav .project-submenu {
+    position: relative;
+}
+nav .project-submenu > summary {
+    padding: 5px 9px;
+}
+nav .project-submenu-links {
+    padding-left: 9px;
+    border-left: 1px solid #dce2e8;
+    max-height: 55vh;
+    overflow-y: auto;
+}
+nav .project-submenu-links a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+nav .project-menu-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #64748b;
+    padding: 8px 9px 2px;
+}
+nav .dropdown:has(.project-submenu[open]) {
+    width: min(340px,85vw);
+}

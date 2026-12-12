@@ -1,0 +1,31 @@
+{{ define "main" }}
+    <article{{ if eq .Section "posts" }} class="academic-post"{{ end }}>
+        <h1>{{ .Title }}</h1>
+        {{ if eq .Section "posts" }}
+            <link rel="stylesheet" href="{{ "css/posts.css" | relURL }}">
+            <p class="muted">{{ .Date.Format "2 January 2006" }} · {{ .Params.category | default "News" }}{{ if .Draft }} · Draft{{ end }}</p>
+            {{ $post := . }}
+            {{ with .Params.image }}
+                <img class="post-hero" src="{{ . | relURL }}" alt="{{ $post.Params.image_alt | default $post.Title }}">
+            {{ end }}
+        {{ end }}
+        {{ if or (eq .RelPermalink ("academic-services/" | relURL)) (eq .RelPermalink ("talks-and-visits/" | relURL)) }}
+            <link rel="stylesheet" href="{{ "css/dissemination.css" | relURL }}">
+            <div class="dis-panel dis-legacy">{{ .Content }}</div>
+        {{ else if eq .RelPermalink ("research-overview/" | relURL) }}
+            <link rel="stylesheet" href="{{ "css/projects.css" | relURL }}">
+            <div class="research-panel research-directions">{{ .Content }}</div>
+            <div class="research-grid">
+                <section class="research-link-card"><h2><a href="{{ "research/projects/" | relURL }}">Research Projects</a></h2><p>Ongoing and completed research projects.</p></section>
+                <section class="research-link-card"><h2><a href="{{ "research/demonstrators/" | relURL }}">Demonstrators</a></h2><p>Research applications and prototypes.</p></section>
+            </div>
+        {{ else if eq .RelPermalink ("contacts/" | relURL) }}
+            <div class="about-panel contact-content">{{ .Content }}</div>
+            <section class="about-panel"><h2>Academic Affiliations</h2><div class="affiliation-grid">
+            {{ range .Site.Data.affiliations }}
+                <a class="affiliation" href="{{ .url }}">{{ if fileExists (printf "static/%s" .logo) }}<img src="{{ .logo | relURL }}" alt="" width="65" height="40">{{ end }}<span>{{ .name }}</span></a>
+            {{ end }}</div></section>
+            <section class="about-panel"><h2>Research &amp; Academic Collaboration</h2><p>For research collaborations, industrial partnerships and student supervision, please contact me by email.</p><p><a href="{{ "research/projects/" | relURL }}">Research Projects</a> · <a href="{{ "openings/" | relURL }}">Current Openings</a> · <a href="{{ "thesis-topics/" | relURL }}">Prospective Topics</a></p></section>
+        {{ else }}{{ .Content }}{{ end }}
+    </article>
+{{ end }}

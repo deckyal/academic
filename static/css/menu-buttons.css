@@ -1,0 +1,29 @@
+/* Compact academic navigation buttons; utility controls remain separate. */
+:root { --menu-bg: #d4e5f3; --menu-border: #b9cfe1; --menu-hover: #b5d1e8; }
+:root[data-theme="dark"] { --menu-bg: #2b4358; --menu-border: #506b82; --menu-hover: #39566e; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --menu-bg: #2b4358; --menu-border: #506b82; --menu-hover: #39566e; }
+}
+header .bar > nav { gap: 7px; font-size: 14px; }
+header .bar > nav > a, header .bar > nav > details > summary {
+    display: inline-flex; align-items: center; padding: 6px 10px;
+    min-height: 36px; line-height: 1.4; font-weight: 400;
+    color: var(--primary); background: var(--menu-bg);
+    border: 1px solid var(--menu-border); border-radius: 5px;
+    text-decoration: none; white-space: nowrap;
+}
+header .bar > nav > a:hover, header .bar > nav > details > summary:hover {
+    background: var(--menu-hover); text-decoration: none;
+}
+header .bar > nav > a.menu-active, header .bar > nav > details.menu-active > summary {
+    background: #245c85; border-color: #245c85; color: #fff;
+}
+header .bar > nav .dropdown a { font-size: 14px; font-weight: 500; }
+header .bar > nav .dropdown a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+header .brand { font-size: 20px; font-weight: 700; }
+@media (max-width: 760px) {
+    header .bar > nav { gap: 6px; }
+    header .bar > nav > a, header .bar > nav > details > summary { font-size: 14px; }
+}
+
+header .bar > nav > a, header .bar > nav > details > summary { font-size: 14px; }

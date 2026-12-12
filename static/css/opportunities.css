@@ -1,0 +1,7 @@
+/* Compact responsive opportunity cards. */
+.opp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.opp-card { border: 1px solid var(--line, #d8e4ed); background: var(--surface, #f4f8fb); padding: 12px; border-radius: 6px; }
+.opp-card h3, .opp-card p { margin: 0 0 6px; }
+.opp-card[hidden] { display: none; }
+#opp-level { font: inherit; color: var(--ink); background: var(--background); border: 1px solid var(--line); }
+@media (max-width: 700px) { .opp-grid { grid-template-columns: 1fr; } }

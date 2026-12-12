@@ -1,0 +1,66 @@
+<link rel="stylesheet" href="{{ "css/dissemination.css" | relURL }}">
+<div id="pub-list">
+    <style>
+        #pub-list .pub-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .7rem;
+            margin: 1rem 0;
+        }
+        #pub-list input,#pub-list select {
+            font: inherit;
+            padding: .45rem;
+            max-width: 100%;
+        }
+        #pub-list li {
+            margin-bottom: 1rem;
+        }
+        #pub-list pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: .85rem;
+        }
+        #pub-list [hidden] {
+            display: none !important;
+        }
+    </style>
+    <div class="pub-controls">
+        <input id="pub-search" type="search" placeholder="Search publications" aria-label="Search publications">
+        <select id="pub-year" aria-label="Year">
+            <option value="">All years</option>
+        </select>
+        <select id="pub-type" aria-label="Publication type">
+            <option value="">All types</option>
+            {{ range slice "Journal articles" "Conference papers" "Preprints and technical reports" "PhD thesis" "Other publications" }}
+                <option>{{ . }}</option>
+            {{ end }}
+        </select>
+    </div>
+    <p id="pub-count" aria-live="polite">{{ len .Site.Data.publications }} publications</p>
+    {{ $all := .Site.Data.publications }}
+    {{ $site := .Site }}
+    {{ range sort (uniq (apply $all "index" "." "year")) "" "desc" }}
+        {{ $year := . }}
+        <section class="pub-group"><h2>{{ $year }}</h2><ul class="dis-pubs">
+        {{ range where $all "year" $year }}
+            {{ $pub := . }}<li class="dis-panel" data-year="{{ .year }}" data-type="{{ .category }}">
+            <div class="pub-text"><strong>{{ .title }}</strong><br>{{ range $i,$a := .authors }}{{ if $i }}, {{ end }}{{ if $a.highlight }}<strong>{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end }}{{ end }}<br><em>{{ .details }}</em><br>{{ .category }}</div>
+            <div class="dis-links">{{ range .links }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}
+            {{ range where $site.RegularPages "Draft" false }}{{ if and (in (slice "project" "demonstrator") .Type) (in (.Params.publication_keys | default (slice)) $pub.key) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}</div>
+            <details><summary>BibTeX</summary><pre>{{ .bibtex }}</pre><button type="button" class="pub-copy">Copy citation</button></details></li>
+        {{ end }}</ul></section>
+    {{ end }}
+    <p><a download="publications.bib" href="#" id="pub-download">Download bibliography (BibTeX)</a></p>
+    <script>
+        (function () { const root = document.getElementById('pub-list'), q = root.querySelector('#pub-search'), y = root.querySelector('#pub-year'), t = root.querySelector('#pub-type'); Array.from(new Set(Array.from(root.querySelectorAll("li[data-year]"), li => li.dataset.year))).sort().reverse().forEach(year => { const o = document.createElement("option"); o.value = year; o.textContent = year; y.appendChild(o); }); function filter() { let n = 0; root.querySelectorAll('.pub-group').forEach(g => { let k = 0; g.querySelectorAll('li').forEach(li => { const show = (!y.value || li.dataset.year === y.value) && (!t.value || li.dataset.type === t.value) && li.querySelector('.pub-text').textContent.toLowerCase().includes(q.value.toLowerCase()); li.hidden = !show; if (show) {
+            k++;
+            n++;
+        } }); g.hidden = !k; }); root.querySelector('#pub-count').textContent = n + ' publications'; } root.querySelector('#pub-download').addEventListener('click', function(e) { e.preventDefault(); const url = URL.createObjectURL(new Blob([Array.from(root.querySelectorAll('pre'), p => p.textContent).join('\n\n')], {type:'text/plain'})); const a = document.createElement('a'); a.href=url; a.download='publications.bib'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }); q.addEventListener('input', filter); y.addEventListener('change', filter); t.addEventListener('change', filter); root.querySelectorAll('.pub-copy').forEach(b => b.addEventListener('click', async () => { try {
+            await navigator.clipboard.writeText(b.previousElementSibling.textContent);
+            b.textContent = 'Copied';
+        }
+        catch (e) {
+            b.textContent = 'Select and copy the citation above';
+        } })); })();
+    </script>
+</div>

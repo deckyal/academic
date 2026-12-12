@@ -1,0 +1,19 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/demonstrators.css" | relURL }}">
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ with .RegularPages }}
+<div class="demo-grid">
+    {{ range .ByTitle }}
+    {{ $demo := . }}
+    <article class="demo-card">
+        {{ with .Params.image }}<img src="{{ . | relURL }}" alt="{{ $demo.Params.image_alt | default $demo.Title }}" loading="lazy">{{ end }}
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ with .Params.status }}<p class="muted">{{ . }}</p>{{ end }}
+        {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+        <a href="{{ .RelPermalink }}">View demonstrator →</a>
+    </article>
+    {{ end }}
+</div>
+{{ else }}<p>Demonstrators will be added as they become available.</p>{{ end }}
+{{ end }}

@@ -1,0 +1,12 @@
+ .academic-footer { text-align:center; }
+.about-panel { background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:16px; margin:0 0 16px; min-width:0; overflow-wrap:anywhere; }
+.about-panel h2, .cv-page .about-panel h2 { margin:0 0 12px; font-size:1.25rem; }
+.about-panel p:last-child { margin-bottom:0; }
+.cv-panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:16px; }
+.cv-panels > section { margin:0; }
+.cv-panels > section:nth-of-type(-n+2) { grid-column:1/-1; }
+.cv-page .cv-timeline { margin-bottom:0; }
+.affiliation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.affiliation { display:flex; align-items:center; gap:12px; font-size:.875rem; font-weight:400; }
+.affiliation img { width:65px; height:40px; object-fit:contain; background:white; border-radius:3px; }
+@media(max-width:650px){ .cv-panels,.affiliation-grid { grid-template-columns:1fr; } }

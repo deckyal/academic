@@ -1,0 +1,9 @@
+.dis-panel { background:var(--surface,#f4f8fb); border:1px solid var(--line,#d8e4ed); border-radius:6px; padding:16px; margin:0 0 16px; overflow-wrap:anywhere; }
+.dis-panel h2 { margin-top:0; font-size:1.15rem; }
+.dis-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:16px 0; }
+.dis-grid .dis-panel { margin:0; }
+.dis-pubs { list-style:none; padding:0; }
+.dis-links { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.dis-links a { border:1px solid var(--line); padding:3px 8px; border-radius:5px; }
+.dis-legacy ol { margin-bottom:1.5rem; } .dis-legacy li { margin-bottom:.55rem; }
+@media(max-width:650px){.dis-grid{grid-template-columns:1fr;}}

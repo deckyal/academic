@@ -1,0 +1,33 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/supervisions.css" | relURL }}">
+<article class="supervision-list">
+    <h1>{{ .Title }}</h1>{{ .Content }}
+    <label for="supervision-filter">Academic level</label>
+    <select id="supervision-filter"><option value="">All</option>{{ range slice "PhD" "Master / M2" "Bachelor" "Group research projects" }}<option>{{ . }}</option>{{ end }}</select>
+    {{/* Flatten supervision stages while retaining the canonical profile URL. */}}
+    {{ $entries := slice }}
+    {{ range .RegularPagesRecursive }}
+        {{ $page := . }}
+        {{ $stages := .Params.stages | default (slice .Params) }}
+        {{ range $stages }}
+            {{ $entries = $entries | append (dict "page" $page "stage" . "status" (.status | default "Unspecified") "level" .level "period" (.period | default "")) }}
+        {{ end }}
+    {{ end }}
+    {{ range slice "Ongoing" "Planned" "Completed" "Unspecified" }}
+        {{ $status := . }}
+        {{ with where $entries "status" $status }}
+            {{ $records := . }}
+            <section data-status><h2>{{ if eq $status "Unspecified" }}Status not specified{{ else }}{{ $status }} supervision{{ end }}</h2>
+            {{ range slice "PhD" "Master / M2" "Bachelor" "Group research projects" }}
+                {{ $level := . }}
+                {{ with where $records "level" $level }}
+                    <div data-level="{{ $level }}"><h3>{{ $level }}</h3><ul>
+                    {{ range sort . "period" "desc" }}
+                        <li><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a>{{ with .stage.topic }} — {{ . }}{{ end }}<div class="muted">{{ .stage.institution }} · {{ .period }}{{ with .stage.co_supervisors }} · with {{ . }}{{ end }}</div></li>
+                    {{ end }}</ul></div>
+                {{ end }}
+            {{ end }}</section>
+        {{ end }}
+    {{ end }}
+</article><script defer src="{{ "js/supervisions.js" | relURL }}"></script>
+{{ end }}

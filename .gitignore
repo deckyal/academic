@@ -1,0 +1,23 @@
+public/
+resources/_gen/
+.hugo_build.lock
+
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.env*
+*htpasswd*
+*.bak
+*-backup/
+backups*/
+archive/
+bibliography/.publications.tmp
+
+# Local credentials and generated archives
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+.DS_Store

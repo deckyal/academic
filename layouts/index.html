@@ -1,0 +1,122 @@
+{{ define "main" }}
+    <link rel="stylesheet" href="{{ "css/posts.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/homepage.css" | relURL }}">
+
+    <!-- Full-width academic profile. -->
+    <div class="home-profile-grid">
+        <div class="home-profile">
+            <h1>{{ .Params.display_name | default .Site.Title }}</h1>
+            <p class="subtitle">{{ .Params.subtitle | default "Associate Professor (Maître de conférences) · Télécom SudParis" }}</p>
+            <article class="bio">
+                <img class="portrait" src="{{ .Params.portrait | default "images/decky.webp" | relURL }}" alt="{{ .Params.portrait_alt | default .Site.Title }}">
+                {{ .Content }}
+            </article>
+        </div>
+    </div>
+
+    <!-- Recent news, below the academic profile. -->
+        <section class="latest home-news">
+            <h2>Recent news</h2>
+            <div class="home-news-grid">
+            {{ range first 2 (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
+                <article class="academic-post-card">
+                    {{ $post := . }}
+                    {{ with .Params.image }}
+                        <a class="post-thumb" href="{{ $post.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $post.Params.image_alt | default $post.Title }}" loading="lazy"></a>
+                    {{ end }}
+                    <div class="post-copy">
+                        <p class="muted">{{ .Date.Format "2 January 2006" }} · {{ .Params.category | default "News" }}</p>
+                        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                        {{ $description := .Description | default .Plain | plainify }}
+                        {{ $sentences := findRE `\S(?:[^.!?]|[.!?][^\s])*?(?:[.!?]+(?:\s+|$)|$)` $description 2 }}
+                        <p>{{ trim (delimit $sentences "") " \n\r\t" | truncate 260 }}</p>
+                    </div>
+                </article>
+            {{ end }}
+            </div>
+            <p><a href="{{ "news-and-blogs/" | relURL }}">View all news and blogs →</a></p>
+        </section>
+
+    <!-- Research interests, editable through the homepage CMS. -->
+    {{ with .Params.research_interests }}
+        <section class="research-interests home-keywords">
+            <h2>Research interests</h2>
+            <div class="interest-grid">
+                {{ range . }}
+                    <div class="interest-tile">{{ . }}</div>
+                {{ end }}
+            </div>
+            <p><a href="{{ "research-overview/" | relURL }}">Research overview →</a></p>
+        </section>
+    {{ end }}
+
+    <!-- Selected projects and publications, side by side. -->
+    <div class="home-research-columns">
+        {{ with .Site.GetPage "/research/projects" }}
+            {{ $projects := first 3 (where .RegularPages.ByWeight "Params.status" "Ongoing") }}
+            {{ with $.Params.featured_projects }}
+                {{ $projects = slice }}
+                {{ range . }}
+                    {{ with $.Site.GetPage (printf "/research/projects/%s" .) }}
+                        {{ $projects = $projects | append . }}
+                    {{ end }}
+                {{ end }}
+            {{ end }}
+            {{ if $projects }}
+                <section class="selected-research">
+                    <h2>Selected research</h2>
+                    <div class="research-grid">
+                        {{ range $projects }}
+                            <article class="research-tile">
+                                {{ $project := . }}
+                                {{ with .Params.image }}
+                                    <a href="{{ $project.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $project.Params.image_alt | default $project.Title }}" loading="lazy"></a>
+                                {{ end }}
+                                <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                                <p>{{ .Params.description | default (.Summary | plainify | truncate 150) }}</p>
+                                <a href="{{ .RelPermalink }}">Project details →</a>
+                            </article>
+                        {{ end }}
+                    </div>
+                    <p><a href="{{ .RelPermalink }}">View all research projects →</a></p>
+                </section>
+            {{ end }}
+        {{ end }}
+
+        <!-- Selected papers follow the order of the configured BibTeX keys. -->
+        {{ $papers := slice }}
+        {{ range .Params.featured_publications }}
+            {{ $key := . }}
+            {{ range where $.Site.Data.publications "key" $key }}
+                {{ $papers = $papers | append . }}
+            {{ end }}
+        {{ end }}
+        {{ with $papers }}
+            <section class="home-section">
+                <h2>Selected publications</h2>
+                {{ range first 2 . }}
+                    <article class="featured-paper">
+                        <h3>{{ .title }}</h3>
+                        <p>{{ range $i, $author := .authors }}{{ if $i }}, {{ end }}{{ if $author.highlight }}<strong>{{ $author.name }}</strong>{{ else }}{{ $author.name }}{{ end }}{{ end }}</p>
+                        <p class="muted">{{ .details }} · {{ .category }}</p>
+                        <div class="paper-links">
+                            {{ range .links }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}
+                            <details><summary>BibTeX</summary><pre>{{ .bibtex }}</pre></details>
+                        </div>
+                    </article>
+                {{ end }}
+                <p><a href="{{ "publications/" | relURL }}">View all publications →</a></p>
+            </section>
+        {{ end }}
+    </div>
+
+    <section class="home-section collaboration-panel">
+        <h2>Research and collaboration opportunities</h2>
+        <p>I welcome enquiries about academic and industrial collaborations and potential student research projects.</p>
+        <div class="collaboration-links">
+            <a href="{{ "thesis-topics/" | relURL }}">Research topics</a>
+            <a href="{{ "openings/" | relURL }}">Current openings</a>
+            <a href="{{ "contacts/" | relURL }}">Contact me</a>
+        </div>
+    </section>
+{{ end }}

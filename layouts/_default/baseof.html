@@ -1,0 +1,82 @@
+{{ if eq .RelPermalink ("about/" | relURL) }}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Redirecting to Home</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="{{ .Site.Home.Permalink }}"><meta http-equiv="refresh" content="0; url={{ .Site.Home.RelPermalink }}"></head><body><p><a href="{{ .Site.Home.RelPermalink }}">Continue to homepage</a></p></body></html>
+{{ else }}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {{ partial "seo.html" . }}
+        <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+        <link rel="stylesheet" href="{{ "css/project-menu.css" | relURL }}">
+        <link rel="stylesheet" href="{{ "css/theme.css" | relURL }}">
+        <link rel="stylesheet" href="{{ "css/header-utilities.css" | relURL }}">
+        <link rel="stylesheet" href="{{ "css/breadcrumbs.css" | relURL }}">
+        <link rel="stylesheet" href="{{ "css/accessibility.css" | relURL }}">
+        <link rel="stylesheet" href="{{ "css/menu-buttons.css" | relURL }}">
+        <link rel="stylesheet" href="{{ "css/teaching-redesign.css" | relURL }}">
+        <link rel="stylesheet" href="{{ "css/about-refinement.css" | relURL }}">
+        <script src="{{ "js/theme.js" | relURL }}"></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main-content">Skip to content</a>
+        <header>
+            <div class="bar">
+                <a class="brand" href="{{ "/" | relURL }}"> Academic Website </a>
+                <nav aria-label="Main navigation">
+                    {{ $page := . }}
+                    {{ range .Site.Data.navigation }}
+                        {{ $active := eq $page.RelPermalink (.url | relURL) }}
+                        {{ range .children }}
+                            {{ if and (ne .url "/") (hasPrefix $page.RelPermalink (.url | relURL)) }}{{ $active = true }}{{ end }}
+                        {{ end }}
+                        {{ if and (eq .name "Teaching") (eq $page.Type "course") }}{{ $active = true }}{{ end }}
+                        {{ if and (eq .name "Dissemination") (eq $page.Section "posts") }}{{ $active = true }}{{ end }}
+                        {{ if .children }}
+                            <details{{ if $active }} class="menu-active"{{ end }}>
+                                <summary>{{ .name }}</summary>
+                                <div class="dropdown">
+                                    {{ range .children }}
+                                        <a href="{{ .url | relURL }}"{{ if eq $page.RelPermalink (.url | relURL) }} aria-current="page"{{ end }}>{{ .name }}</a>
+                                    {{ end }}
+                                </div>
+                            </details>
+                        {{ else }}
+                            <a href="{{ .url | relURL }}"{{ if $active }} class="menu-active" aria-current="page"{{ end }}>{{ .name }}</a>
+                        {{ end }}
+                    {{ end }}
+                </nav>
+                <div class="header-utilities">
+                    <a class="header-search" href="{{ "search/" | relURL }}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m16 16 5 5"/>
+                        </svg>
+                        <span>Search</span>
+                    </a>
+                    <select id="theme-mode" aria-label="Website appearance" hidden>
+                        <option value="auto">Auto</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+        <main id="main-content" tabindex="-1">
+            {{ partial "breadcrumbs.html" . }}
+            {{ block "main" . }}
+            {{ end }}
+        </main>
+        <footer class="academic-footer">
+            ©
+            {{ now.Year }}
+            {{ .Site.Title }}
+            ·
+            <a href="{{ "contacts/" | relURL }}">Contact</a>
+        </footer>
+        <script defer src="{{ "js/appearance.js" | relURL }}"></script>
+    </body>
+</html>
+
+{{ end }}

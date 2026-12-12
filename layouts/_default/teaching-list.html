@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="teaching-page">
+    {{ $status := "Ongoing" }}
+    {{ if eq .RelPermalink ("past-teaching/" | relURL) }}{{ $status = "Past" }}{{ end }}
+    <h1>{{ if eq $status "Past" }}Past Courses{{ else }}Current Courses{{ end }}</h1>
+    {{ .Content }}
+    {{ with .Site.GetPage "/teaching" }}
+        {{ partial "teaching-cards.html" (where (where .RegularPages.ByTitle "Params.status" $status) "Draft" false) }}
+    {{ end }}
+</article>
+{{ end }}

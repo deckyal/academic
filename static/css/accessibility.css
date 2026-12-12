@@ -1,0 +1,16 @@
+/* Keyboard access and responsive safeguards. */
+.skip-link { position: absolute; top: 8px; left: 8px; z-index: 100; padding: 8px 16px; background: var(--background, #fff); color: var(--accent, #235b91); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--accent, #235b91); outline-offset: 3px; }
+main img, main video { max-width: 100%; height: auto; }
+main iframe { max-width: 100%; }
+@media (max-width: 700px) {
+    header .bar { gap: 12px; }
+    header nav { max-width: 100%; flex-wrap: wrap; }
+    header nav .dropdown { position: static; max-width: 100%; min-width: 0; }
+    main { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

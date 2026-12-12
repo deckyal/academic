@@ -1,0 +1,19 @@
+/* Keep utility controls separate from the academic navigation. */
+header .bar { gap: 16px; }
+header .bar > nav { margin-left: auto; gap: 16px; }
+.header-utilities {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 14px;
+    border-left: 1px solid var(--line);
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 14px;
+}
+.header-search { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); white-space: nowrap; }
+.header-search svg { flex-shrink: 0; }
+@media (max-width: 760px) {
+    header .bar > nav { order: 3; width: 100%; margin-left: 0; }
+    .header-utilities { border-left: 0; padding-left: 0; }
+}

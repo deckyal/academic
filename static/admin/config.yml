@@ -1,0 +1,1064 @@
+backend:
+  name: github
+  repo: deckyal/deckyal.github.io
+  branch: main
+local_backend:
+  url: http://localhost:8000/api/v1
+media_folder: static/uploads
+public_folder: /uploads
+collections:
+- name: posts
+  label: News and Blogs
+  folder: content/posts
+  create: true
+  delete: true
+  format: toml-frontmatter
+  extension: md
+  slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+  fields:
+  - label: Title
+    name: title
+    widget: string
+  - label: Publication date
+    name: date
+    widget: datetime
+    format: YYYY-MM-DDTHH:mm:ssZ
+  - label: Category
+    name: category
+    widget: select
+    options:
+    - News
+    - Blog
+    default: News
+    required: false
+  - label: Draft
+    name: draft
+    widget: boolean
+    default: true
+    required: false
+  - label: Featured image
+    name: image
+    widget: image
+    required: false
+  - label: Image description
+    name: image_alt
+    widget: string
+    required: false
+  - label: Short description
+    name: description
+    widget: text
+    required: false
+  - label: Existing URL (leave unchanged for imported articles)
+    name: url
+    widget: string
+    required: false
+  - label: Article content
+    name: body
+    widget: markdown
+- name: homepage
+  label: Homepage
+  files:
+  - label: Home
+    name: home
+    file: content/_index.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL (keep unchanged)
+      name: url
+      widget: hidden
+      default: /
+    - label: Existing aliases
+      name: aliases
+      widget: list
+      default:
+      - /overview/
+      required: false
+    - label: Display name
+      name: display_name
+      widget: string
+      required: false
+    - label: Position
+      name: subtitle
+      widget: string
+      required: false
+    - label: Profile photograph
+      name: portrait
+      widget: image
+      required: false
+    - label: Photo description
+      name: portrait_alt
+      widget: string
+      required: false
+    - label: Research interests
+      name: research_interests
+      widget: list
+      required: false
+    - label: Featured publication BibTeX keys (in display order)
+      name: featured_publications
+      widget: list
+      required: false
+    - label: Featured project slugs (empty = first three ongoing projects)
+      name: featured_projects
+      widget: list
+      required: false
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  format: toml-frontmatter
+- name: research
+  label: Research
+  files:
+  - label: Research Overview
+    name: research_overview
+    file: content/research-overview.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL (keep unchanged)
+      name: url
+      widget: hidden
+      default: /research-overview/
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  - label: Research Projects
+    name: research_projects
+    file: content/research/projects/_index.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: Aliases
+      name: aliases
+      widget: hidden
+      default:
+      - /research-projects/
+    - label: Introduction
+      name: body
+      widget: markdown
+      required: false
+    format: yaml-frontmatter
+  format: toml-frontmatter
+- name: projects
+  label: Research Projects
+  folder: content/research/projects
+  create: true
+  delete: true
+  filter:
+    field: type
+    value: project
+  format: yaml-frontmatter
+  extension: md
+  slug: '{{slug}}'
+  fields:
+  - label: Type
+    name: type
+    widget: hidden
+    default: project
+  - label: Title
+    name: title
+    widget: string
+  - label: Status
+    name: status
+    widget: select
+    required: false
+    options:
+    - Ongoing
+    - Completed
+    - Proposed
+    default: Ongoing
+  - label: Period
+    name: period
+    widget: string
+    required: false
+  - label: Weight
+    name: weight
+    widget: number
+    required: false
+    value_type: int
+    default: 100
+  - label: Draft
+    name: draft
+    widget: boolean
+    required: false
+    default: true
+  - label: Description
+    name: description
+    widget: text
+    required: false
+  - label: Image
+    name: image
+    widget: image
+    required: false
+  - label: Image alt
+    name: image_alt
+    widget: string
+    required: false
+  - label: Funding
+    name: funding
+    widget: string
+    required: false
+  - label: Role
+    name: role
+    widget: string
+    required: false
+  - label: Partners
+    name: partners
+    widget: string
+    required: false
+  - label: Team
+    name: team
+    widget: string
+    required: false
+  - label: Publication keys
+    name: publication_keys
+    widget: list
+    required: false
+  - label: Resources
+    name: resources
+    widget: list
+    required: false
+    fields:
+    - label: Label
+      name: label
+      widget: string
+    - label: URL
+      name: url
+      widget: string
+  - label: Gallery
+    name: gallery
+    widget: list
+    required: false
+    fields:
+    - label: Image
+      name: image
+      widget: image
+    - label: Caption
+      name: caption
+      widget: string
+      required: false
+  - label: Project overview (existing page content)
+    name: body
+    widget: markdown
+  - name: objectives
+    label: Research objectives
+    widget: markdown
+    required: false
+  - name: methodology
+    label: Research methodology
+    widget: markdown
+    required: false
+  - name: results
+    label: Results and contributions
+    widget: markdown
+    required: false
+- name: teaching
+  label: Teaching
+  files:
+  - label: Teaching Overview
+    name: teaching_overview
+    file: content/teaching-overview.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL (keep unchanged)
+      name: url
+      widget: hidden
+      default: /teaching-overview/
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  - label: Ongoing Teaching
+    name: ongoing_teaching
+    file: content/ongoing-teaching.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL (keep unchanged)
+      name: url
+      widget: hidden
+      default: /ongoing-teaching/
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  - label: Past Teaching
+    name: past_teaching
+    file: content/past-teaching.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL (keep unchanged)
+      name: url
+      widget: hidden
+      default: /past-teaching/
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  format: toml-frontmatter
+- name: dissemination
+  label: Dissemination
+  files:
+  - label: Academic Services
+    name: academic_services
+    file: content/academic-services.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL (keep unchanged)
+      name: url
+      widget: hidden
+      default: /academic-services/
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  - label: Talks and Visits
+    name: talks_and_visits
+    file: content/talks-and-visits.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL (keep unchanged)
+      name: url
+      widget: hidden
+      default: /talks-and-visits/
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  - label: News and Blogs
+    name: news_and_blogs
+    file: content/news-and-blogs.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL (keep unchanged)
+      name: url
+      widget: hidden
+      default: /news-and-blogs/
+    - label: Existing aliases
+      name: aliases
+      widget: list
+      default:
+      - /news-blogs-lists/
+      required: false
+    - label: Layout
+      name: layout
+      widget: hidden
+      default: news
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  format: toml-frontmatter
+- name: opportunities
+  label: Join Us
+  files:
+  - label: Prospective Topics
+    name: thesis_topics
+    file: content/thesis-topics/_index.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  - label: Current Openings
+    name: openings
+    file: content/openings/_index.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  format: toml-frontmatter
+- name: about
+  label: About
+  files:
+  - label: About
+    name: about
+    file: content/about.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL (keep unchanged)
+      name: url
+      widget: hidden
+      default: /about/
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  - label: Curriculum Vitae
+    name: curriculum_vitae
+    file: content/curriculum-vitae.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL (keep unchanged)
+      name: url
+      widget: hidden
+      default: /curriculum-vitae/
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  - label: Contacts
+    name: contacts
+    file: content/contacts.md
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL (keep unchanged)
+      name: url
+      widget: hidden
+      default: /contacts/
+    - label: Page content
+      name: body
+      widget: markdown
+      required: false
+      modes:
+      - raw
+      - rich_text
+  format: toml-frontmatter
+- name: bibliography
+  label: Publication Management
+  format: json
+  files:
+  - name: bibliography_settings
+    label: Upload bibliography
+    file: bibliography/settings.json
+    fields:
+    - name: file
+      label: BibTeX file (empty = bibliography/publications.bib)
+      widget: file
+      required: false
+- name: teaching_courses
+  label: Teaching Courses
+  folder: content/teaching
+  create: true
+  delete: true
+  format: toml-frontmatter
+  extension: md
+  slug: '{{slug}}'
+  fields:
+  - label: Title
+    name: title
+    widget: string
+  - label: Type
+    name: type
+    widget: hidden
+    default: course
+  - label: Status
+    name: status
+    widget: select
+    options:
+    - Ongoing
+    - Past
+    default: Ongoing
+  - label: Draft
+    name: draft
+    widget: boolean
+    default: false
+    required: false
+  - label: Institution
+    name: institution
+    widget: string
+    required: false
+  - label: Programme
+    name: programme
+    widget: string
+    required: false
+  - label: Academic year
+    name: academic_year
+    widget: string
+    required: false
+  - label: Teaching hours
+    name: hours
+    widget: string
+    required: false
+  - label: Language
+    name: language
+    widget: string
+    required: false
+  - label: Featured image
+    name: image
+    widget: image
+    required: false
+  - label: Short description
+    name: description
+    widget: text
+    required: false
+  - label: Course description, objectives and syllabus
+    name: body
+    widget: markdown
+    required: false
+  - label: Resources
+    name: resources
+    widget: list
+    required: false
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: URL or uploaded file
+      name: url
+      widget: file
+      media_library:
+        config:
+          multiple: false
+  - label: Learning objectives
+    name: learning_objectives
+    widget: list
+    required: false
+    field:
+      label: Objective
+      name: objective
+      widget: string
+  - label: Software requirements
+    name: software
+    widget: list
+    required: false
+    field:
+      label: Software or library
+      name: software_item
+      widget: string
+  - label: Lecture materials (CM)
+    name: lecture_materials
+    widget: list
+    required: false
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: Description
+      name: description
+      widget: text
+      required: false
+    - label: Public downloadable file
+      name: file
+      widget: file
+      required: false
+    - label: External URL
+      name: url
+      widget: string
+      required: false
+    - label: Academic year
+      name: academic_year
+      widget: string
+      required: false
+  - label: Practical exercises (TP)
+    name: practical_exercises
+    widget: list
+    required: false
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: Description
+      name: description
+      widget: text
+      required: false
+    - label: Public downloadable file
+      name: file
+      widget: file
+      required: false
+    - label: External URL
+      name: url
+      widget: string
+      required: false
+    - label: Academic year
+      name: academic_year
+      widget: string
+      required: false
+  - label: Demonstrations
+    name: demonstrations
+    widget: list
+    required: false
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: Description
+      name: description
+      widget: text
+      required: false
+    - label: Public downloadable file
+      name: file
+      widget: file
+      required: false
+    - label: External URL
+      name: url
+      widget: string
+      required: false
+    - label: Academic year
+      name: academic_year
+      widget: string
+      required: false
+  - label: Additional resources
+    name: additional_resources
+    widget: list
+    required: false
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: Description
+      name: description
+      widget: text
+      required: false
+    - label: Public downloadable file
+      name: file
+      widget: file
+      required: false
+    - label: External URL
+      name: url
+      widget: string
+      required: false
+    - label: Academic year
+      name: academic_year
+      widget: string
+      required: false
+  - label: Restricted resources (external links only)
+    name: restricted_resources
+    widget: list
+    required: false
+    fields:
+    - label: Title
+      name: title
+      widget: string
+    - label: Description
+      name: description
+      widget: text
+      required: false
+    - label: External URL
+      name: url
+      widget: string
+      required: false
+    - label: Academic year
+      name: academic_year
+      widget: string
+      required: false
+- name: supervision_records
+  label: Student Supervision
+  folder: content/supervisions/records
+  create: true
+  delete: true
+  format: yaml-frontmatter
+  extension: md
+  slug: '{{slug}}'
+  fields:
+  - name: title
+    label: Student or group name
+    widget: string
+  - name: stages
+    label: Supervision periods (use for multiple stages)
+    widget: list
+    required: false
+    fields:
+    - name: level
+      label: Academic level
+      widget: select
+      options:
+      - PhD
+      - Master / M2
+      - Bachelor
+      - Group research projects
+    - name: status
+      label: Status
+      widget: select
+      options:
+      - Ongoing
+      - Completed
+      - Planned
+      - Unspecified
+      default: Unspecified
+    - name: topic
+      label: Research topic
+      widget: string
+      required: false
+    - name: institution
+      label: Institution
+      widget: string
+      required: false
+    - name: period
+      label: Period
+      widget: string
+      required: false
+    - name: co_supervisors
+      label: Co-supervisors
+      widget: string
+      required: false
+    - name: role
+      label: Supervision role
+      widget: string
+      required: false
+  - name: aliases
+    label: Previous profile URLs
+    widget: list
+    required: false
+  - name: level
+    label: Academic level (single-stage legacy record)
+    widget: select
+    options:
+    - PhD
+    - Master / M2
+    - Bachelor
+    - Group research projects
+    required: false
+  - name: status
+    label: Status (single-stage legacy record)
+    widget: select
+    options:
+    - Ongoing
+    - Completed
+    - Planned
+    - Unspecified
+    default: Unspecified
+    required: false
+  - name: topic
+    label: Research topic (single-stage legacy record)
+    widget: string
+    required: false
+  - name: institution
+    label: Institution (single-stage legacy record)
+    widget: string
+    required: false
+  - name: period
+    label: Period (single-stage legacy record)
+    widget: string
+    required: false
+  - name: co_supervisors
+    label: Co-supervisors (single-stage legacy record)
+    widget: string
+    required: false
+  - name: role
+    label: Supervision role (single-stage legacy record)
+    widget: string
+    required: false
+  - name: project
+    label: Associated project URL
+    widget: string
+    required: false
+  - name: report
+    label: Report or thesis URL
+    widget: string
+    required: false
+  - name: code
+    label: Source code URL
+    widget: string
+    required: false
+  - name: image
+    label: Photograph
+    widget: image
+    required: false
+  - name: publication_keys
+    label: Publication BibTeX keys
+    widget: list
+    required: false
+  - name: original_record
+    label: Original imported record
+    widget: text
+    required: false
+  - name: body
+    label: Research description
+    widget: markdown
+    required: false
+- name: thesis_topics_records
+  label: Research Topics
+  folder: content/thesis-topics
+  create: true
+  delete: true
+  extension: md
+  format: yaml-frontmatter
+  filter:
+    field: record
+    value: true
+  fields:
+  - name: record
+    label: Record
+    widget: hidden
+    default: true
+  - name: title
+    label: Title
+    widget: string
+  - name: level
+    label: Level
+    widget: select
+    required: false
+    options:
+    - PhD
+    - Master / M2
+    - M1
+    - Bachelor
+    - Other
+  - name: description
+    label: Description
+    widget: text
+    required: false
+  - name: keywords
+    label: Keywords
+    widget: list
+    required: false
+  - name: objectives
+    label: Objectives
+    widget: markdown
+    required: false
+  - name: prerequisites
+    label: Prerequisites
+    widget: markdown
+    required: false
+  - name: project
+    label: Project
+    widget: string
+    required: false
+  - name: publication_keys
+    label: Publication keys
+    widget: list
+    required: false
+  - name: funding
+    label: Funding
+    widget: string
+    required: false
+  - name: start_date
+    label: Start date
+    widget: string
+    required: false
+  - name: duration
+    label: Duration
+    widget: string
+    required: false
+  - name: pdf
+    label: Pdf
+    widget: file
+    required: false
+  - name: body
+    label: Body
+    widget: markdown
+    required: false
+- name: openings_records
+  label: Recruitment Openings
+  folder: content/openings
+  create: true
+  delete: true
+  extension: md
+  format: yaml-frontmatter
+  filter:
+    field: record
+    value: true
+  fields:
+  - name: record
+    label: Record
+    widget: hidden
+    default: true
+  - name: title
+    label: Title
+    widget: string
+  - name: level
+    label: Level
+    widget: select
+    required: false
+    options:
+    - PhD
+    - Master / M2
+    - M1
+    - Bachelor
+    - Other
+  - name: description
+    label: Description
+    widget: text
+    required: false
+  - name: keywords
+    label: Keywords
+    widget: list
+    required: false
+  - name: objectives
+    label: Objectives
+    widget: markdown
+    required: false
+  - name: prerequisites
+    label: Prerequisites
+    widget: markdown
+    required: false
+  - name: project
+    label: Project
+    widget: string
+    required: false
+  - name: publication_keys
+    label: Publication keys
+    widget: list
+    required: false
+  - name: funding
+    label: Funding
+    widget: string
+    required: false
+  - name: start_date
+    label: Start date
+    widget: string
+    required: false
+  - name: duration
+    label: Duration
+    widget: string
+    required: false
+  - name: pdf
+    label: Pdf
+    widget: file
+    required: false
+  - name: body
+    label: Body
+    widget: markdown
+    required: false
+  - name: status
+    label: Status
+    widget: select
+    options:
+    - Open
+    - Closed
+    default: Closed
+  - name: deadline
+    label: Deadline
+    widget: datetime
+    required: false
+    date_format: YYYY-MM-DD
+    time_format: false
+    format: YYYY-MM-DD
+  - name: application
+    label: Application
+    widget: markdown
+    required: false
+- name: demonstrators
+  label: Research Demonstrators
+  folder: content/research/demonstrators
+  create: true
+  delete: true
+  format: toml-frontmatter
+  extension: md
+  slug: '{{slug}}'
+  fields:
+  - name: title
+    label: Title
+    widget: string
+  - name: type
+    label: Content type
+    widget: hidden
+    default: demonstrator
+  - name: description
+    label: Short description
+    widget: text
+    required: false
+  - name: image
+    label: Preview image
+    widget: image
+    required: false
+  - name: image_alt
+    label: Image description
+    widget: string
+    required: false
+  - name: status
+    label: Status
+    widget: select
+    required: false
+    options:
+    - In development
+    - Available
+    - Archived
+    default: In development
+  - name: draft
+    label: Draft
+    widget: boolean
+    required: false
+    default: true
+  - name: video
+    label: Uploaded video
+    widget: file
+    required: false
+  - name: video_url
+    label: External video URL
+    widget: string
+    required: false
+  - name: application_url
+    label: Interactive application URL
+    widget: string
+    required: false
+  - name: code_url
+    label: Source code URL
+    widget: string
+    required: false
+  - name: project_slugs
+    label: Associated project slugs
+    widget: list
+    required: false
+  - name: publication_keys
+    label: Associated publication keys
+    widget: list
+    required: false
+  - name: course_slugs
+    label: Associated course slugs
+    widget: list
+    required: false
+  - name: contributors
+    label: Contributors
+    widget: list
+    required: false
+  - name: body
+    label: Description and instructions
+    widget: markdown
+    required: false

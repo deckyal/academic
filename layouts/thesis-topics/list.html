@@ -1,0 +1,12 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/opportunities.css" | relURL }}">
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ if .RegularPages }}
+<label for="opp-level">Academic level</label>
+<select id="opp-level"><option value="">All</option>{{ range slice "PhD" "Master / M2" "M1" "Bachelor" "Other" }}<option>{{ . }}</option>{{ end }}</select>
+<div class="opp-grid">{{ range .RegularPages.ByTitle }}{{ partial "opportunity-card.html" . }}{{ end }}</div>
+
+<script defer src="{{ "js/opportunities.js" | relURL }}"></script>
+{{ end }}
+{{ end }}

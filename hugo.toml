@@ -1,0 +1,6 @@
+baseURL = 'https://deckyal.github.io/'
+languageCode = 'en-us'
+title = 'Decky Aspandi Latif'
+enableRobotsTXT = true
+[markup.goldmark.renderer]
+unsafe = true

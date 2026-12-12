@@ -1,0 +1,75 @@
+.project-card {
+    display: flex;
+    gap: 1.2rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #ddd;
+    align-items: flex-start;
+}
+.project-card img {
+    width: 160px;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 4px;
+}
+.project-card h3 {
+    margin: 0 0 .4rem;
+}
+.project-card p {
+    margin: .4rem 0;
+}
+.project-meta {
+    color: #666;
+    font-size: .9rem;
+}
+.project-hero {
+    max-width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+}
+.project-detail dt {
+    font-weight: bold;
+}
+.project-detail dd {
+    margin: 0 0 .6rem;
+}
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 1rem;
+}
+.project-gallery figure {
+    margin: 0;
+}
+.project-gallery img {
+    width: 100%;
+}
+@media (max-width:550px) {
+    .project-card {
+        flex-direction: column;
+    }
+    .project-card img {
+        width: 100%;
+    }
+}
+
+/* Project detail: theme-aware metadata and optional sections. */
+.project-detail .project-facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: .75rem; background: var(--surface); border: 1px solid var(--line); padding: 1rem; border-radius: 6px; }
+.project-facts dd { margin: .25rem 0 0; overflow-wrap: anywhere; }
+.project-detail section { margin: 1.5rem 0; }
+.project-detail .project-meta { color: var(--muted-text); }
+.project-card { border-color: var(--line); }
+.project-detail .project-hero { display: block; margin: 1rem auto; }
+.project-gallery img { height: auto; }
+
+/* V13.9.9.1: responsive research panels. */
+.research-panel, .research-grid .project-card, .research-link-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius, 6px); padding: 16px; }
+.research-panel { margin-bottom: 16px; }
+.research-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-bottom: 24px; }
+.research-grid .project-card { display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; font-size: .9375rem; overflow-wrap: anywhere; }
+.research-grid .project-card img { width: 100%; max-height: 180px; aspect-ratio: 16/9; object-fit: contain; }
+.research-grid .project-card h3, .research-link-card h2 { margin: 0 0 6px; font-size: 1.0625rem; }
+.research-grid .project-meta { color: var(--muted-text); }
+.research-grid .project-more { margin-top: auto; }
+.research-panel h2:first-child { margin-top: 0; }
+.research-directions > h3 { margin-top: 1.3rem; }
+@media (max-width: 650px) { .research-grid { grid-template-columns: 1fr; } }

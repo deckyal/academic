@@ -1,0 +1,18 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/opportunities.css" | relURL }}">
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+<label for="opp-level">Academic level</label>
+<select id="opp-level"><option value="">All</option>{{ range slice "PhD" "Master / M2" "M1" "Bachelor" "Other" }}<option>{{ . }}</option>{{ end }}</select>
+{{ $active := slice }}{{ $past := slice }}
+{{ range .RegularPages }}
+    {{ $expired := false }}
+    {{ with .Params.deadline }}{{ $expired = lt (string .) (now.Format "2006-01-02") }}{{ end }}
+    {{ if and (eq .Params.status "Open") (not $expired) }}{{ $active = $active | append . }}{{ else }}{{ $past = $past | append . }}{{ end }}
+{{ end }}
+<h2>Current openings</h2>
+{{ if not $active }}<p>There are currently no open research positions. Please check this page regularly for future opportunities.</p>{{ end }}
+<div class="opp-grid">{{ range $active }}{{ partial "opportunity-card.html" . }}{{ end }}</div>
+{{ if $past }}<h2>Past or closed openings</h2><div class="opp-grid">{{ range $past }}{{ partial "opportunity-card.html" . }}{{ end }}</div>{{ end }}
+<script defer src="{{ "js/opportunities.js" | relURL }}"></script>
+{{ end }}
