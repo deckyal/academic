@@ -2,6 +2,7 @@
 title = "Teaching Overview"
 url = "/teaching-overview/"
 layout = "teaching-overview"
+description = "Teaching philosophy, approach and academic teaching areas of Decky Aspandi Latif."
 +++
 
 ## Teaching Philosophy

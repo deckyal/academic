@@ -1,6 +1,7 @@
 +++
 title = "Contacts"
 url = "/contacts/"
+description = "Academic contact information for Decky Aspandi Latif, Associate Professor at Télécom SudParis, France."
 +++
 
 Telecom SudParis, 9 Rue Charles Fourier, Evry-Courcouronnes, Ile-de-France 91000, France.

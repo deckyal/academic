@@ -1,6 +1,7 @@
 +++
 title = "Talks and Visits"
 url = "/talks-and-visits/"
+description = "Academic talks, research presentations and scientific visits by Decky Aspandi Latif."
 +++
 
 <strong>Talks: </strong>

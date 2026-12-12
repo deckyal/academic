@@ -118,6 +118,10 @@ collections:
     name: research_overview
     file: content/research-overview.md
     fields:
+    - label: SEO description
+      name: description
+      widget: text
+      required: false
     - label: Title
       name: title
       widget: string
@@ -136,6 +140,10 @@ collections:
     name: research_projects
     file: content/research/projects/_index.md
     fields:
+    - label: SEO description
+      name: description
+      widget: text
+      required: false
     - label: Title
       name: title
       widget: string
@@ -270,6 +278,10 @@ collections:
     name: teaching_overview
     file: content/teaching-overview.md
     fields:
+    - label: SEO description
+      name: description
+      widget: text
+      required: false
     - label: Title
       name: title
       widget: string
@@ -288,6 +300,10 @@ collections:
     name: ongoing_teaching
     file: content/ongoing-teaching.md
     fields:
+    - label: SEO description
+      name: description
+      widget: text
+      required: false
     - label: Title
       name: title
       widget: string
@@ -306,6 +322,10 @@ collections:
     name: past_teaching
     file: content/past-teaching.md
     fields:
+    - label: SEO description
+      name: description
+      widget: text
+      required: false
     - label: Title
       name: title
       widget: string
@@ -328,6 +348,10 @@ collections:
     name: academic_services
     file: content/academic-services.md
     fields:
+    - label: SEO description
+      name: description
+      widget: text
+      required: false
     - label: Title
       name: title
       widget: string
@@ -346,6 +370,10 @@ collections:
     name: talks_and_visits
     file: content/talks-and-visits.md
     fields:
+    - label: SEO description
+      name: description
+      widget: text
+      required: false
     - label: Title
       name: title
       widget: string
@@ -364,6 +392,10 @@ collections:
     name: news_and_blogs
     file: content/news-and-blogs.md
     fields:
+    - label: SEO description
+      name: description
+      widget: text
+      required: false
     - label: Title
       name: title
       widget: string
@@ -396,6 +428,10 @@ collections:
     name: thesis_topics
     file: content/thesis-topics/_index.md
     fields:
+    - label: SEO description
+      name: description
+      widget: text
+      required: false
     - label: Title
       name: title
       widget: string
@@ -410,6 +446,10 @@ collections:
     name: openings
     file: content/openings/_index.md
     fields:
+    - label: SEO description
+      name: description
+      widget: text
+      required: false
     - label: Title
       name: title
       widget: string
@@ -446,6 +486,10 @@ collections:
     name: curriculum_vitae
     file: content/curriculum-vitae.md
     fields:
+    - label: SEO description
+      name: description
+      widget: text
+      required: false
     - label: Title
       name: title
       widget: string
@@ -464,6 +508,10 @@ collections:
     name: contacts
     file: content/contacts.md
     fields:
+    - label: SEO description
+      name: description
+      widget: text
+      required: false
     - label: Title
       name: title
       widget: string

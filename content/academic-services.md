@@ -1,6 +1,7 @@
 +++
 title = "Academic Services"
 url = "/academic-services/"
+description = "Scientific service, conference programme committees and academic reviewing activities of Decky Aspandi Latif."
 +++
 
 As an academic, I am also actively engaging myself on several academic activities. The list belows shows some activities that I have contributed into:

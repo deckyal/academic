@@ -2,6 +2,7 @@
 title = "Curriculum Vitae"
 url = "/curriculum-vitae/"
 layout = "cv"
+description = "Academic background, professional experience, education and qualifications of Decky Aspandi Latif, Associate Professor at Télécom SudParis."
 +++
 
 <h2>Professional Experience</h2>

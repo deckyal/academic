@@ -1,6 +1,7 @@
 +++
 title = "Research Overview"
 url = "/research-overview/"
+description = "Research directions in human motion and behaviour modelling, 3D and 4D computer vision, and intelligent multimodal systems."
 +++
 
 ## Research Agenda

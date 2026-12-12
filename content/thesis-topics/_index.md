@@ -1,5 +1,6 @@
 +++
 title = "Prospective Topics"
+description = "Prospective research topics for PhD, Master's and engineering students in artificial intelligence and computer vision."
 +++
 
 ## PhD Opportunities
