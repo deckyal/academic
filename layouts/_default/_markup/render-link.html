@@ -1,0 +1,1 @@
+<a href="{{ if and (hasPrefix .Destination "/") (not (hasPrefix .Destination "//")) }}{{ partial "academic-url.html" .Destination }}{{ else }}{{ .Destination | safeURL }}{{ end }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

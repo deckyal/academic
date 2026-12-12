@@ -3,7 +3,7 @@
         <p><a href="{{ "teaching-overview/" | relURL }}">Teaching</a> / {{ if eq .Params.status "Past" }}<a href="{{ "past-teaching/" | relURL }}">Past Teaching</a>{{ else }}<a href="{{ "ongoing-teaching/" | relURL }}">Ongoing Teaching</a>{{ end }}</p>
         <h1>{{ .Title }}</h1>
         {{ with .Params.image }}
-            <img src="{{ . | relURL }}" alt="" style="max-width:100%">
+            <img src="{{ (partial "academic-url.html" .) }}" alt="" style="max-width:100%">
         {{ end }}
         {{ range slice "institution" "programme" "academic_year" "hours" "language" "status" }}
             {{ $key := . }}
@@ -26,9 +26,9 @@
                                 <strong>{{ .title }}</strong>
                                 {{ with .academic_year }}<span class="muted"> · {{ . }}</span>{{ end }}
                                 {{ with .description }}<div>{{ . }}</div>{{ end }}
-                                {{ with .file }}<a href="{{ . | relURL }}">Download file</a>{{ end }}
+                                {{ with .file }}<a href="{{ (partial "academic-url.html" .) }}">Download file</a>{{ end }}
                                 {{ if and .file .url }} · {{ end }}
-                                {{ with .url }}<a href="{{ . | relURL }}">Open resource</a>{{ end }}
+                                {{ with .url }}<a href="{{ (partial "academic-url.html" .) }}">Open resource</a>{{ end }}
                             </li>
                         {{ end }}
                     </ul>
@@ -44,7 +44,7 @@
             <ul>
                 {{ range . }}
                     <li>
-                        <a href="{{ .url | relURL }}">{{ .title }}</a>
+                        <a href="{{ (partial "academic-url.html" .url) }}">{{ .title }}</a>
                     </li>
                 {{ end }}
             </ul>

@@ -1,0 +1,9 @@
+{{- $url := . -}}
+{{- if and (hasPrefix $url "/") (not (hasPrefix $url "//")) -}}
+  {{- $url = strings.TrimPrefix "/" $url -}}
+  {{- $url = strings.TrimPrefix "academic/" $url -}}
+  {{- $url = $url | relURL -}}
+{{- else if and (not (hasPrefix $url "#")) (not (hasPrefix $url "?")) (not (hasPrefix $url "//")) -}}
+  {{- $url = $url | relURL -}}
+{{- end -}}
+{{- return $url -}}

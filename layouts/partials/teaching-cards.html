@@ -1,7 +1,7 @@
 <div class="teaching-grid">
     {{ range . }}
         <section class="teaching-card">
-            {{ with .Params.image }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+            {{ with .Params.image }}<img src="{{ (partial "academic-url.html" .) }}" alt="" loading="lazy">{{ end }}
             <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
             <p class="muted">{{ .Params.institution }}{{ with .Params.programme }} · {{ . }}{{ end }}{{ with .Params.hours }} · {{ . }}{{ end }}</p>
             {{ with .Params.description }}<p>{{ . | plainify | truncate 220 }}</p>{{ end }}

@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.repository == 'deckyal/academic'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,12 +25,13 @@ jobs:
       - name: Regenerate publications
         run: python3 scripts/update_publications.py
       - name: Build production website
-        run: hugo --config hugo.toml --environment production --minify --cleanDestinationDir
+        run: hugo --config hugo.toml --environment production --baseURL https://deckyal.github.io/academic/ --minify --cleanDestinationDir
       - name: Configure online CMS
         run: |
           python3 scripts/configure_online_cms.py
           test -f public/index.html
           test -f public/admin/index.html
+          python3 scripts/check_migration.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

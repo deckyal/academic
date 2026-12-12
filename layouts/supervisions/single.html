@@ -1,7 +1,7 @@
 {{ define "main" }}
 <link rel="stylesheet" href="{{ "css/supervisions.css" | relURL }}">
 <article class="supervision-list"><p><a href="{{ "supervisions/" | relURL }}">← All supervisions</a></p><h1>{{ .Title }}</h1>
-{{ with .Params.image }}<img class="supervision-photo" src="{{ . | relURL }}" alt="{{ $.Title }}">{{ end }}
+{{ with .Params.image }}<img class="supervision-photo" src="{{ (partial "academic-url.html" .) }}" alt="{{ $.Title }}">{{ end }}
 {{/* Existing single-stage records remain supported. */}}
 {{ $stages := .Params.stages | default (slice .Params) }}
 {{ range $stages }}
@@ -12,6 +12,6 @@
     </section>
 {{ end }}
 {{ .Content }}
-{{ range slice "project" "report" "code" }}{{ $key := . }}{{ with index $.Params $key }}<p><a href="{{ . | relURL }}">{{ $key | humanize }}</a></p>{{ end }}{{ end }}
+{{ range slice "project" "report" "code" }}{{ $key := . }}{{ with index $.Params $key }}<p><a href="{{ (partial "academic-url.html" .) }}">{{ $key | humanize }}</a></p>{{ end }}{{ end }}
 {{ $pubs := .Site.Data.publications }}{{ with .Params.publication_keys }}<h2>Associated publications</h2><ul>{{ range . }}{{ $key := . }}{{ range where $pubs "key" $key }}<li>{{ .title }} ({{ .year }}){{ range .links }} · <a href="{{ .url }}">{{ .label }}</a>{{ end }}</li>{{ end }}{{ end }}</ul>{{ end }}
 </article>{{ end }}

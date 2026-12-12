@@ -7,7 +7,7 @@
     {{ range .ByTitle }}
     {{ $demo := . }}
     <article class="demo-card">
-        {{ with .Params.image }}<img src="{{ . | relURL }}" alt="{{ $demo.Params.image_alt | default $demo.Title }}" loading="lazy">{{ end }}
+        {{ with .Params.image }}<img src="{{ (partial "academic-url.html" .) }}" alt="{{ $demo.Params.image_alt | default $demo.Title }}" loading="lazy">{{ end }}
         <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
         {{ with .Params.status }}<p class="muted">{{ . }}</p>{{ end }}
         {{ with .Params.description }}<p>{{ . }}</p>{{ end }}

@@ -6,11 +6,11 @@
     <h1>{{ .Title }}</h1>
     {{ with .Params.status }}<p class="muted">{{ . }}</p>{{ end }}
     {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
-    {{ with .Params.image }}<img src="{{ . | relURL }}" alt="{{ $demo.Params.image_alt | default $demo.Title }}">{{ end }}
+    {{ with .Params.image }}<img src="{{ (partial "academic-url.html" .) }}" alt="{{ $demo.Params.image_alt | default $demo.Title }}">{{ end }}
     {{ .Content }}
-    {{ with .Params.video }}<video controls preload="metadata" src="{{ . | relURL }}"></video>{{ end }}
+    {{ with .Params.video }}<video controls preload="metadata" src="{{ (partial "academic-url.html" .) }}"></video>{{ end }}
     {{ range $link := slice (dict "key" "video_url" "label" "Watch video") (dict "key" "application_url" "label" "Open interactive application") (dict "key" "code_url" "label" "View source code") }}
-        {{ with index $demo.Params $link.key }}<p><a href="{{ . | relURL }}">{{ $link.label }}</a></p>{{ end }}
+        {{ with index $demo.Params $link.key }}<p><a href="{{ (partial "academic-url.html" .) }}">{{ $link.label }}</a></p>{{ end }}
     {{ end }}
     {{ with .Params.contributors }}<h2>Contributors</h2><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
     {{ range $group := slice (dict "key" "project_slugs" "prefix" "research/projects/" "title" "Associated projects") (dict "key" "course_slugs" "prefix" "teaching/" "title" "Associated courses") }}

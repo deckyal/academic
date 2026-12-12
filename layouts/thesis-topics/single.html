@@ -7,8 +7,8 @@
 {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
 {{ .Content }}
 {{ range slice "objectives" "prerequisites" "application" }}{{ $key := . }}{{ with index $.Params $key }}<h2>{{ $key | humanize }}</h2>{{ . | markdownify }}{{ end }}{{ end }}
-{{ with .Params.project }}<p><a href="{{ . | relURL }}">Associated research project</a></p>{{ end }}
-{{ with .Params.pdf }}<p><a href="{{ . | relURL }}">Download announcement</a></p>{{ end }}
+{{ with .Params.project }}<p><a href="{{ (partial "academic-url.html" .) }}">Associated research project</a></p>{{ end }}
+{{ with .Params.pdf }}<p><a href="{{ (partial "academic-url.html" .) }}">Download announcement</a></p>{{ end }}
 {{ $pubs := .Site.Data.publications }}{{ with .Params.publication_keys }}<h2>Associated publications</h2><ul>{{ range . }}{{ $key := . }}{{ range where $pubs "key" $key }}<li>{{ .title }} ({{ .year }}){{ range .links }} · <a href="{{ .url }}">{{ .label }}</a>{{ end }}</li>{{ end }}{{ end }}</ul>{{ end }}
 <p><a href="{{ "contacts/" | relURL }}">Contact</a></p>
 {{ end }}

@@ -1,0 +1,1 @@
+<img src="{{ if and (hasPrefix .Destination "/") (not (hasPrefix .Destination "//")) }}{{ partial "academic-url.html" .Destination }}{{ else }}{{ .Destination | safeURL }}{{ end }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>

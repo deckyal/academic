@@ -23,13 +23,13 @@
         <a class="skip-link" href="#main-content">Skip to content</a>
         <header>
             <div class="bar">
-                <a class="brand" href="{{ "/" | relURL }}"> Academic Website </a>
+                <a class="brand" href="{{ (partial "academic-url.html" "/") }}"> Academic Website </a>
                 <nav aria-label="Main navigation">
                     {{ $page := . }}
                     {{ range .Site.Data.navigation }}
-                        {{ $active := eq $page.RelPermalink (.url | relURL) }}
+                        {{ $active := eq $page.RelPermalink ((partial "academic-url.html" .url)) }}
                         {{ range .children }}
-                            {{ if and (ne .url "/") (hasPrefix $page.RelPermalink (.url | relURL)) }}{{ $active = true }}{{ end }}
+                            {{ if and (ne .url "/") (hasPrefix $page.RelPermalink ((partial "academic-url.html" .url))) }}{{ $active = true }}{{ end }}
                         {{ end }}
                         {{ if and (eq .name "Teaching") (eq $page.Type "course") }}{{ $active = true }}{{ end }}
                         {{ if and (eq .name "Dissemination") (eq $page.Section "posts") }}{{ $active = true }}{{ end }}
@@ -38,12 +38,12 @@
                                 <summary>{{ .name }}</summary>
                                 <div class="dropdown">
                                     {{ range .children }}
-                                        <a href="{{ .url | relURL }}"{{ if eq $page.RelPermalink (.url | relURL) }} aria-current="page"{{ end }}>{{ .name }}</a>
+                                        <a href="{{ (partial "academic-url.html" .url) }}"{{ if eq $page.RelPermalink ((partial "academic-url.html" .url)) }} aria-current="page"{{ end }}>{{ .name }}</a>
                                     {{ end }}
                                 </div>
                             </details>
                         {{ else }}
-                            <a href="{{ .url | relURL }}"{{ if $active }} class="menu-active" aria-current="page"{{ end }}>{{ .name }}</a>
+                            <a href="{{ (partial "academic-url.html" .url) }}"{{ if $active }} class="menu-active" aria-current="page"{{ end }}>{{ .name }}</a>
                         {{ end }}
                     {{ end }}
                 </nav>

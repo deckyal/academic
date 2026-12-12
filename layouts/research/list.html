@@ -15,7 +15,7 @@
                 {{ $project := . }}
                 <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
                 {{ with .Params.period }}<p class="project-meta">{{ . }}</p>{{ end }}
-                {{ with .Params.image }}<a href="{{ $project.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $project.Params.image_alt | default $project.Title }}" loading="lazy"></a>{{ end }}
+                {{ with .Params.image }}<a href="{{ $project.RelPermalink }}"><img src="{{ (partial "academic-url.html" .) }}" alt="{{ $project.Params.image_alt | default $project.Title }}" loading="lazy"></a>{{ end }}
                 <p>{{ .Params.description | default (.Summary | plainify | truncate 200) }}</p>
                 {{ with .Params.role }}<p class="project-meta">{{ . }}</p>{{ end }}
                 {{ with .Params.funding }}<p class="project-meta">{{ . }}</p>{{ end }}

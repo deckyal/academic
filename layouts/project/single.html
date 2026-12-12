@@ -15,7 +15,7 @@
             </dl>
         {{ end }}
         {{ with .Params.image }}
-            <img class="project-hero" src="{{ . | relURL }}" alt="{{ $project.Params.image_alt | default $project.Title }}">
+            <img class="project-hero" src="{{ (partial "academic-url.html" .) }}" alt="{{ $project.Params.image_alt | default $project.Title }}">
         {{ end }}
         {{ with .Content }}
             <section><h2>Project overview</h2>{{ . }}</section>
@@ -53,13 +53,13 @@
         {{ with .Params.results }}<section><h2>Results and contributions</h2>{{ . | markdownify }}</section>{{ end }}
         {{ with .Params.resources }}
             <section><h2>Resources</h2><ul>
-                {{ range . }}<li><a href="{{ .url | relURL }}">{{ .label }}</a></li>{{ end }}
+                {{ range . }}<li><a href="{{ (partial "academic-url.html" .url) }}">{{ .label }}</a></li>{{ end }}
             </ul></section>
         {{ end }}
         {{ with .Params.gallery }}
             <section><h2>Gallery</h2><div class="project-gallery">
                 {{ range . }}
-                    <figure><img src="{{ .image | relURL }}" alt="{{ .caption | default $project.Title }}" loading="lazy">
+                    <figure><img src="{{ (partial "academic-url.html" .image) }}" alt="{{ .caption | default $project.Title }}" loading="lazy">
                         {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
                     </figure>
                 {{ end }}

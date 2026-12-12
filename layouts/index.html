@@ -22,7 +22,7 @@
                 <article class="academic-post-card">
                     {{ $post := . }}
                     {{ with .Params.image }}
-                        <a class="post-thumb" href="{{ $post.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $post.Params.image_alt | default $post.Title }}" loading="lazy"></a>
+                        <a class="post-thumb" href="{{ $post.RelPermalink }}"><img src="{{ (partial "academic-url.html" .) }}" alt="{{ $post.Params.image_alt | default $post.Title }}" loading="lazy"></a>
                     {{ end }}
                     <div class="post-copy">
                         <p class="muted">{{ .Date.Format "2 January 2006" }} · {{ .Params.category | default "News" }}</p>
@@ -70,7 +70,7 @@
                             <article class="research-tile">
                                 {{ $project := . }}
                                 {{ with .Params.image }}
-                                    <a href="{{ $project.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $project.Params.image_alt | default $project.Title }}" loading="lazy"></a>
+                                    <a href="{{ $project.RelPermalink }}"><img src="{{ (partial "academic-url.html" .) }}" alt="{{ $project.Params.image_alt | default $project.Title }}" loading="lazy"></a>
                                 {{ end }}
                                 <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
                                 <p>{{ .Params.description | default (.Summary | plainify | truncate 150) }}</p>

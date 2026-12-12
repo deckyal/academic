@@ -28,9 +28,9 @@
                             {{ range . }}
                                 <li><strong>{{ .title }}</strong>{{ with .academic_year }} · {{ . }}{{ end }}
                                     {{ with .description }}<div>{{ . }}</div>{{ end }}
-                                    {{ with .file }}<a href="{{ . | relURL }}">Download file</a>{{ end }}
+                                    {{ with .file }}<a href="{{ (partial "academic-url.html" .) }}">Download file</a>{{ end }}
                                     {{ if and .file .url }} · {{ end }}
-                                    {{ with .url }}<a href="{{ . | relURL }}">Open resource</a>{{ end }}
+                                    {{ with .url }}<a href="{{ (partial "academic-url.html" .) }}">Open resource</a>{{ end }}
                                 </li>
                             {{ end }}
                         </ul>

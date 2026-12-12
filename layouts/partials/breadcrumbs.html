@@ -9,10 +9,10 @@
     {{ range .Site.Data.navigation }}
         {{ $menu := . }}
         {{ range .children }}
-            {{ $url := .url | relURL }}
+            {{ $url := (partial "academic-url.html" .url) }}
             {{ if and (eq $group "") (or (eq $path $url) (hasPrefix $path $url)) }}
                 {{ $group = $menu.name }}
-                {{ $groupURL = $menu.url | relURL }}
+                {{ $groupURL = (partial "academic-url.html" $menu.url) }}
                 {{ if ne $path $url }}
                     {{ $parent = .name }}
                     {{ $parentURL = $url }}
@@ -37,7 +37,7 @@
     {{ end }}
     <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
-            <li><a href="{{ "/" | relURL }}">Home</a></li>
+            <li><a href="{{ (partial "academic-url.html" "/") }}">Home</a></li>
             {{ if and $group (ne $path $groupURL) }}<li>{{ if eq $group "About" }}{{ $group }}{{ else }}<a href="{{ $groupURL }}">{{ $group }}</a>{{ end }}</li>{{ end }}
             {{ if and $parent (ne $parentURL $groupURL) (ne $parentURL $path) }}<li><a href="{{ $parentURL }}">{{ $parent }}</a></li>{{ end }}
             <li aria-current="page">{{ $page.Title }}</li>
