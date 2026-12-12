@@ -9,7 +9,7 @@
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
 <link rel="canonical" href="{{ .Permalink }}">
-{{ if or .Draft (eq .RelPermalink ("search/" | relURL)) }}<meta name="robots" content="noindex, follow">{{ end }}
+{{ if or .Draft (eq .RelPermalink ("search/" | relURL)) (eq .Kind "taxonomy") (eq .Kind "term") (eq .Kind "taxonomyTerm") }}<meta name="robots" content="noindex, follow">{{ end }}
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
@@ -21,6 +21,6 @@
 <meta name="twitter:description" content="{{ $description }}">
 <meta name="twitter:image" content="{{ $image | absURL }}">
 {{ if .IsHome }}
-    {{ $person := dict "@context" "https://schema.org" "@type" "Person" "name" .Site.Title "url" .Site.BaseURL "jobTitle" "Associate Professor" "image" ("images/decky.webp" | absURL) "affiliation" (dict "@type" "Organization" "name" "Télécom SudParis") "sameAs" (slice "https://www.linkedin.com/in/decky-aspandi-latif/" "https://scholar.google.com/citations?user=wwotiuEAAAAJ" "https://github.com/deckyal") }}
+    {{ $person := dict "@context" "https://schema.org" "@type" "Person" "name" .Site.Title "url" .Site.BaseURL "jobTitle" "Associate Professor" "image" ("images/decky.webp" | absURL) "affiliation" (slice (dict "@type" "Organization" "name" "Télécom SudParis") (dict "@type" "Organization" "name" "Institut Mines-Télécom") (dict "@type" "Organization" "name" "Institut Polytechnique de Paris")) "worksFor" (dict "@type" "Organization" "name" "Télécom SudParis") "alumniOf" (dict "@type" "Organization" "name" "Universitat Pompeu Fabra") "knowsAbout" (slice "Artificial Intelligence" "Computer Vision" "Deep Learning" "Human Motion Generation" "Human Motion Modelling" "Multimedia Analysis") "sameAs" (slice "https://www.linkedin.com/in/decky-aspandi-latif/" "https://scholar.google.com/citations?user=wwotiuEAAAAJ" "https://github.com/deckyal") }}
     <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
 {{ end }}
