@@ -10,3 +10,4 @@ hours = "15"
 language = "French"
 description = "Teaching basic of Machine Learning and Deep Learning to Professionals on the context of the use of Artificial Intelligence on Professional Project."
 +++
+Teaching basic of Machine Learning and Deep Learning to Professionals on the context of the use of Artificial Intelligence on Professional Project.
