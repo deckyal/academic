@@ -1,7 +1,7 @@
 ---
 type: project
 title: Explainable Foundation Models for Facial Biometric Analysis
-status: Proposed
+status: Ongoing
 period: February 2027 – Fabruary 2030
 weight: 100
 draft: false
