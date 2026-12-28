@@ -1,10 +1,14 @@
 ---
 type: project
-title: AdeptHuman (Hi - Paris)
+title: AdeptHuman
 status: Ongoing
 period: March 2025 – December 2027
 weight: 1
 description: ""
+funding: Hi-Paris
+role: Co-PI
+partners: MocapLab
+team: Artemis - Samovar
 publication_keys:
   - dinh2026variational
 methodology: ""
