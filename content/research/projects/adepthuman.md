@@ -7,8 +7,8 @@ weight: 1
 description: ""
 funding: Hi-Paris
 role: Co-PI
-partners: MocapLab
-team: Artemis - Samovar
+partners: Mocaplab
+team: "Dept. Artemis TSP - Samovar; R&D Department at Mocaplab. "
 publication_keys:
   - dinh2026variational
 methodology: ""
