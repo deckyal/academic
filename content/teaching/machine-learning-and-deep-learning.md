@@ -6,7 +6,7 @@ draft = false
 institution = "Telecom SudParis, IMT Business School"
 programme = "Chef de Projet IA Certification"
 academic_year = "2026-2027"
-hours = "15"
+hours = "15 hours"
 language = "French"
 description = "Teaching basic of Machine Learning and Deep Learning to Professionals on the context of the use of Artificial Intelligence on Professional Project."
 +++
